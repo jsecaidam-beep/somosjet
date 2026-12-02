@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#3d348b">
+  <meta name="description" content="Cibervoces Wrapped. Construimos un manifiesto colectivo por espacios digitales más inclusivos.">
+  <meta name="referrer" content="no-referrer">
+  <title>Cibervoces Wrapped · JET</title>
+  <link rel="icon" href="./assets/logo-violet.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Cibervoces Wrapped, inicio"><img src="./assets/logo-white.png" alt="JET"><span>CIBERVOCES<br><b>WRAPPED</b></span></a>
+    <div class="header-tools"><span id="connection" class="connection" role="status">Conectando…</span><a href="#inicio" class="home-link">Inicio</a></div>
+  </header>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <main id="contenido" tabindex="-1"><div class="loading"><span class="spinner" aria-hidden="true"></span><p>Preparando nuestro espacio…</p></div></main>
+  <div id="switch-alert" class="switch-alert" role="alert" hidden><div><span class="eyebrow">CAMBIO DE PERSPECTIVA</span><strong>¡SWITCH!</strong><p>Di «CIBERVOCES» o levanta tu tarjeta.<br>Puedes elegir mirar desde otra red.</p><button type="button" id="dismiss-switch" class="button light">Entendido</button></div></div>
+  <footer class="site-footer"><span>Somos juventud. Aquí también cabemos.</span><a href="https://somosjet.me">somosjet.me</a></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
