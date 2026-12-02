@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3d348b">
+<meta name="description" content="Ciberwrapped · JET y Con-Ciencia Joven. Pantalla de bienvenida.">
+<title>CIBERWRAPPED · Ya casi comenzamos</title>
+<link rel="icon" href="./assets/logo-violet.png">
+<style>
+@font-face{font-family:JetWide;src:url('./assets/display.ttf') format('truetype');font-display:swap}
+@font-face{font-family:JetBody;src:url('./assets/body-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--violet:#3d348b;--pink:#ec0868;--blue:#3f8efc;--yellow:#ffbc0a;--cream:#fff9e0;color-scheme:dark;font-family:JetBody,system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{color:var(--cream);background:var(--violet)}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid var(--yellow);outline-offset:5px}
+.stage{position:relative;isolation:isolate;width:100%;height:100%;height:100svh;min-height:320px;overflow:hidden;background:radial-gradient(ellipse at 85% 15%,#3f8efc88 0,transparent 52%),radial-gradient(ellipse at 5% 85%,#ec0868b3 0,transparent 56%),#3d348b}
+.wash{position:absolute;inset:-30%;z-index:-3;background:radial-gradient(ellipse at 30% 25%,#ec0868 0,transparent 37%),radial-gradient(ellipse at 80% 70%,#3f8efc 0,transparent 42%);filter:blur(45px);opacity:.62;animation:wash 24s ease-in-out infinite}
+.orb{position:absolute;z-index:-2;border-radius:50%;will-change:transform}.orb-one{width:42vw;height:42vw;background:var(--pink);right:-22vw;top:-12vw;animation:drift 18s ease-in-out infinite}.orb-two{width:24vw;height:24vw;background:var(--blue);left:-13vw;bottom:-8vw;animation:drift 18s ease-in-out -9s infinite}.orbit{position:absolute;z-index:-1;width:82vmin;height:82vmin;right:-23vmin;top:8vh;border:1px solid #fff6;border-radius:50%;animation:orbit 32s linear infinite}.orbit:before{content:'';position:absolute;inset:7%;border:1px solid #fff3;border-radius:50%}.orbit:after{content:'';position:absolute;width:22px;height:22px;border-radius:50%;background:var(--yellow);top:8%;left:17%;box-shadow:0 0 40px #ffbc0a55}
+.ribbon{position:absolute;z-index:-1;width:180%;height:16vh;background:#ec0868;left:-40%;top:43%;transform:rotate(-9deg);opacity:.46;animation:ribbon 16s ease-in-out infinite}
+.topline{position:absolute;inset:4.5vh 4.5vw auto;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:clamp(12px,1.05vw,20px);line-height:1.4;letter-spacing:.12em;text-transform:uppercase}
+.hello{display:flex;gap:12px;align-items:center}.hello:before{content:'';width:9px;height:9px;flex-shrink:0;background:var(--yellow);border-radius:50%;animation:breath 4s ease-in-out infinite}.edition{color:#fffbc7;opacity:.8}
+.title-zone{position:absolute;left:6vw;right:6vw;top:14.5%;height:57%;display:flex;align-items:center;justify-content:center;flex-direction:column}
+h1{font-family:JetWide,system-ui,sans-serif;font-weight:900;font-size:clamp(65px,13.8vw,255px);letter-spacing:-.055em;line-height:.81;text-align:center;margin:0;transform:rotate(-3deg);width:100%;animation:titleFloat 16s ease-in-out infinite}
+h1 span{display:block;white-space:nowrap}h1 .ciber{color:var(--cream);transform:translateX(-2.2vw)}h1 .wrapped{color:var(--yellow);transform:translateX(.8vw);margin-top:2.3vh}
+.spark{position:absolute;right:4%;top:4%;width:clamp(42px,8vw,140px);height:clamp(42px,8vw,140px);color:var(--yellow);animation:starTurn 16s ease-in-out infinite}.spark svg{width:100%;height:100%;display:block;fill:currentColor}
+.spark-small{position:absolute;left:3%;bottom:2%;width:clamp(24px,4vw,68px);height:clamp(24px,4vw,68px);border:2px solid #fff9;border-radius:50%;animation:breath 5s ease-in-out infinite}
+.message-window{position:absolute;left:15%;right:15%;bottom:24%;height:clamp(30px,5vh,65px);text-align:center;display:grid;place-items:center}
+.message{position:absolute;margin:0;font-size:clamp(18px,2.5vw,44px);letter-spacing:-.025em;line-height:1.2;opacity:0;transform:translateY(14px);animation:message 16s ease-in-out infinite;animation-delay:calc(var(--i)*4s)}
+.partners{position:absolute;left:5vw;right:5vw;bottom:8.5vh;display:flex;align-items:center;justify-content:center;gap:clamp(22px,3vw,65px)}
+.jet{width:clamp(105px,11.5vw,205px);padding:12px 18px;background:#fff8d5;border-radius:18px;transform:rotate(-3deg);display:flex;align-items:center;justify-content:center}.jet img{width:100%;height:auto;display:block}
+.times{font-size:clamp(20px,2vw,38px);font-weight:400;opacity:.6}
+.partner-cc{display:flex;align-items:center;gap:18px}.ccj{position:relative;width:clamp(78px,8.5vw,145px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;flex-shrink:0}.ccj img{position:absolute;width:116.7%;max-width:none;height:auto;left:-8.2%;top:-6.6%}.partner-label{font-size:clamp(13px,1.2vw,21px);line-height:1.25;letter-spacing:.04em}.partner-label small{display:block;font-size:.63em;letter-spacing:.14em;margin-bottom:5px;opacity:.65}
+.ticker{position:absolute;bottom:0;left:0;right:0;height:4.7vh;min-height:25px;background:var(--yellow);color:var(--violet);overflow:hidden;display:flex;align-items:center;transform:rotate(0deg)}.ticker-track{display:flex;width:max-content;animation:ticker 35s linear infinite;will-change:transform}.ticker-part{flex-shrink:0;display:flex;align-items:center;gap:3vw;padding-right:3vw;font-size:clamp(11px,1.1vw,18px);letter-spacing:.075em;white-space:nowrap}.ticker b{font-size:1.6em}
+.controls{position:fixed;z-index:10;right:20px;bottom:calc(5vh + 18px);display:flex;gap:8px;transition:opacity .3s,transform .3s;align-items:center}.controls button{border:1px solid #ffffff45;border-radius:100px;background:#231a59e8;color:#fff;padding:12px 18px;font-size:14px;min-height:46px;backdrop-filter:blur(15px)}.controls button:hover{background:#473ab9}.controls .full{background:var(--cream);color:var(--violet);border-color:var(--cream)}.controls.idle:not(:focus-within){opacity:0;transform:translateY(8px);pointer-events:none}.hint{position:fixed;bottom:12vh;left:50%;transform:translateX(-50%);z-index:15;background:#241c54f2;padding:12px 20px;border-radius:14px;font-size:14px;text-align:center;max-width:90%;line-height:1.5}.hint[hidden]{display:none}.paused *,.paused *:before,.paused *:after{animation-play-state:paused!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@keyframes wash{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(16deg) scale(1.18)}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5vw,4vh) scale(1.12)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes ribbon{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(-4deg) translateY(4vh)}}
+@keyframes titleFloat{0%,100%{transform:rotate(-3deg) translateY(0) scale(1)}50%{transform:rotate(-1deg) translateY(-1.5vh) scale(1.025)}}
+@keyframes starTurn{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(90deg) scale(.84)}}
+@keyframes breath{0%,100%{opacity:.55;transform:scale(.86)}50%{opacity:1;transform:scale(1)}}
+@keyframes message{0%{opacity:0;transform:translateY(14px)}3%,20%{opacity:1;transform:translateY(0)}24%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@media(min-aspect-ratio:2/1){.title-zone{top:12%;height:56%}h1{font-size:25vh}.message-window{bottom:24%}.partners{bottom:7.5vh}.ccj{width:13vh}.jet{width:20vh}}
+@media(max-aspect-ratio:1/1){.topline{font-size:11px;inset:4vh 6vw auto}.edition{display:none}.title-zone{top:21%;height:39%;left:3vw;right:3vw}h1{font-size:14.5vw;line-height:.88}.spark{right:3%;top:-18%}.spark-small{bottom:-15%}.message-window{bottom:31%;left:8%;right:8%}.message{font-size:clamp(19px,4vw,32px)}.partners{bottom:14vh;left:8vw;right:8vw;gap:20px}.jet{width:29vw;max-width:180px;padding:9px 13px}.ccj{width:22vw;max-width:135px}.partner-label{display:none}.controls{bottom:7vh;right:14px}.controls button{padding:11px 14px}.ticker{height:4.5vh}.ticker-part{font-size:12px;gap:6vw;padding-right:6vw}.orbit{top:24%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.message{opacity:0;transform:none}.message:first-child{opacity:1}}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="Ciberwrapped. Bienvenida al encuentro de juventudes de JET y Con-Ciencia Joven.">
+<div class="wash" aria-hidden="true"></div><div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div><div class="orbit" aria-hidden="true"></div><div class="ribbon" aria-hidden="true"></div>
+<header class="topline"><span class="hello">Ya casi comenzamos</span><span class="edition">Juventudes + espacios digitales</span></header>
+<div class="title-zone"><h1 aria-label="Ciberwrapped"><span class="ciber" aria-hidden="true">CIBER</span><span class="wrapped" aria-hidden="true">WRAPPED</span></h1><span class="spark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 0 59 31 85 15 69 41 100 50 69 59 85 85 59 69 50 100 41 69 15 85 31 59 0 50 31 41 15 15 41 31Z"/></svg></span><span class="spark-small" aria-hidden="true"></span></div>
+<section class="message-window" aria-label="Aquí también cabemos"><p class="message" style="--i:0" aria-hidden="true">Aquí también cabemos.</p><p class="message" style="--i:1" aria-hidden="true">Tu voz cambia el feed.</p><p class="message" style="--i:2" aria-hidden="true">Hagamos espacio en lo digital.</p><p class="message" style="--i:3" aria-hidden="true">Esto lo construimos entre todos.</p></section>
+<footer class="partners"><div class="jet"><img src="./assets/jet-banner-original.png" alt="JET"></div><span class="times" aria-hidden="true">×</span><div class="partner-cc"><div class="ccj"><img src="./assets/con-ciencia-original.png" alt="Con-Ciencia Joven"></div><span class="partner-label"><small>CONSTRUIMOS EN COLECTIVO</small>CON-CIENCIA<br>JOVEN</span></div></footer>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span class="ticker-part">SOMOS JUVENTUD <b>✳</b> NUESTRAS VOCES CUENTAN <b>✳</b> AQUÍ TAMBIÉN CABEMOS <b>✳</b> CIBERWRAPPED <b>✳</b></span><span class="ticker-part">SOMOS JUVENTUD <b>✳</b> NUESTRAS VOCES CUENTAN <b>✳</b> AQUÍ TAMBIÉN CABEMOS <b>✳</b> CIBERWRAPPED <b>✳</b></span></div></div>
+</main>
+<nav class="controls" aria-label="Controles de la pantalla"><button id="pause" type="button" aria-pressed="false">Pausar animación</button><button id="fullscreen" type="button" class="full">Pantalla completa</button></nav>
+<p id="hint" class="hint" role="status" hidden></p>
+<script>
+(()=>{
+const controls=document.querySelector('.controls'),full=document.getElementById('fullscreen'),pause=document.getElementById('pause'),hint=document.getElementById('hint');
+let idleTimer,hintTimer;
+const isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function wake(){controls.classList.remove('idle');document.body.style.cursor='';clearTimeout(idleTimer);idleTimer=setTimeout(()=>{if(!controls.contains(document.activeElement)){controls.classList.add('idle');document.body.style.cursor='none';}},3500);}
+function tell(message){hint.textContent=message;hint.hidden=false;clearTimeout(hintTimer);hintTimer=setTimeout(()=>hint.hidden=true,5500);}
+async function toggleFull(){try{if(isFull()){if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}else{const target=document.documentElement;if(target.requestFullscreen)await target.requestFullscreen();else if(target.webkitRequestFullscreen)target.webkitRequestFullscreen();else tell('Usa el modo de pantalla completa de tu navegador.');}}catch{tell('Usa el modo de pantalla completa de tu navegador.');}wake();}
+function syncFull(){full.textContent=isFull()?'Salir de pantalla completa':'Pantalla completa';wake();}
+function togglePause(){const paused=document.body.classList.toggle('paused');pause.textContent=paused?'Reanudar animación':'Pausar animación';pause.setAttribute('aria-pressed',String(paused));wake();}
+full.addEventListener('click',e=>{if(e.detail>0)full.blur();toggleFull();});pause.addEventListener('click',e=>{if(e.detail>0)pause.blur();togglePause();});
+document.addEventListener('fullscreenchange',syncFull);document.addEventListener('webkitfullscreenchange',syncFull);
+document.addEventListener('pointermove',wake,{passive:true});document.addEventListener('pointerdown',wake,{passive:true});document.addEventListener('focusin',wake);
+document.addEventListener('keydown',e=>{wake();if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key.toLowerCase()==='f'){e.preventDefault();toggleFull();}else if(e.code==='Space'&&!['BUTTON','A'].includes(e.target.tagName)){e.preventDefault();togglePause();}});
+wake();
+})();
+</script>
+</body>
+</html>
