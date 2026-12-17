@@ -1,0 +1,1 @@
+window.JET_REGISTRATION_ENDPOINT = "";

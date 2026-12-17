@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-GT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3D348B">
+  <title>Soy Juventud. Participo. | JET</title>
+  <meta name="description" content="Seis encuentros virtuales de formación sobre juventudes, gobernanza, ciudadanía y procesos electorales en Guatemala.">
+  <link rel="canonical" href="https://somosjet.me/SoyJuventudJET/">
+  <link rel="icon" href="/assets/logo-jet.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js" defer></script>
+  <script src="./register.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inscripcion">Ir al formulario</a>
+  <header class="nav">
+    <a href="/" aria-label="Somos JET, inicio"><img src="/assets/logo-jet.svg" alt="JET"></a>
+    <a class="back" href="/">Volver a Somos JET <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="tag">FORMACIÓN DIGITAL · GUATEMALA</p>
+        <h1>SOY<br>JUVENTUD<span class="dot">.</span><br><em>Participo.</em></h1>
+        <p class="intro">¿Cómo vivimos la ciudadanía desde las juventudes? Un espacio de aprendizaje, diálogo e intercambio sobre nuestra realidad, la gobernanza y los procesos electorales.</p>
+        <div class="facts" aria-label="Datos de la formación"><div><strong>6</strong><span>encuentros</span></div><div><strong>60 min</strong><span>por encuentro</span></div><div><strong>100%</strong><span>en línea</span></div></div>
+        <a class="program-link" href="#programa">Conocé el programa <span aria-hidden="true">↓</span></a>
+      </div>
+      <section class="registration" id="inscripcion" aria-labelledby="form-title">
+        <div class="paper-top"><span>SOY JUVENTUD JET</span><span id="step-label">PASO 1 DE 4</span></div>
+        <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <form id="register" novalidate>
+          <section data-step="0">
+            <h2 id="form-title" tabindex="-1">Empecemos por vos.</h2>
+            <p class="muted">Contanos un poco de vos para organizar los encuentros.</p>
+            <label>Nombre completo<input name="name" autocomplete="name" required maxlength="150" placeholder="Nombres y apellidos"></label>
+            <div class="split"><label>Teléfono<input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+502 0000 0000"></label><label>Edad<input name="age" type="number" inputmode="numeric" min="13" max="120" required placeholder="Años"></label></div>
+            <label>Correo electrónico<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="nombre@correo.com"></label>
+            <div class="split"><label>Departamento<select name="department" required><option value="">Seleccioná</option></select></label><label>Municipio<input name="municipality" autocomplete="address-level2" required maxlength="100" placeholder="Tu municipio"></label></div>
+            <div class="hp" aria-hidden="true"><label>No completar<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          </section>
+          <section data-step="1" hidden>
+            <h2 tabindex="-1">¿Qué días te quedan bien?</h2>
+            <p class="muted">Elegí exactamente tres días en los que podrías conectarte.</p>
+            <fieldset class="choice-grid" id="days"><legend class="sr-only">Días disponibles</legend></fieldset>
+            <p id="day-count" role="status" class="count">0 de 3 días seleccionados</p>
+          </section>
+          <section data-step="2" hidden>
+            <h2 tabindex="-1">Hagamos espacio.</h2>
+            <p class="muted">Elegí el horario que mejor se adapte a tu rutina. Hora de Guatemala.</p>
+            <fieldset class="slots" id="hours"><legend class="sr-only">Horario preferido</legend></fieldset>
+            <p class="fine">Los días y horarios definitivos se comunicarán después de organizar el grupo.</p>
+          </section>
+          <section data-step="3" hidden>
+            <h2 tabindex="-1">Revisá tu inscripción.</h2>
+            <p class="muted">Verificá tus datos antes de enviarlos.</p>
+            <dl class="review" id="review"></dl>
+            <label class="check"><input type="checkbox" name="consent" value="yes" required><span>Acepto que JET utilice mis datos únicamente para gestionar esta formación y enviarme información relacionada. Puedo solicitar su eliminación a <a href="mailto:javi@somosjet.me">javi@somosjet.me</a>.</span></label>
+            <label class="check" id="guardian-check" hidden><input type="checkbox" name="guardian" value="yes" disabled><span>Si soy menor de 18 años, confirmo que mi madre, padre o persona responsable conoce y autoriza esta inscripción.</span></label>
+            <p class="fine">La información se mantiene en el registro privado de JET y no se publica. No solicitamos afiliación política ni intención de voto.</p>
+          </section>
+          <div class="feedback" id="feedback" role="alert" hidden></div>
+          <div class="actions"><button class="previous" type="button" id="previous" hidden>← Atrás</button><button type="submit" class="primary" id="next">Continuar <span aria-hidden="true">↗</span></button></div>
+        </form>
+        <section class="done" id="done" hidden tabindex="-1"><div class="done-mark" aria-hidden="true">✓</div><h2>¡Inscripción recibida!</h2><p id="done-copy">Pronto recibirás más detalles sobre los encuentros por correo electrónico.</p><p class="fine">Revisá también tu bandeja de correo no deseado.</p><a class="program-link" href="#programa">Ver los encuentros ↓</a></section>
+      </section>
+    </section>
+    <section class="program" id="programa">
+      <div class="program-heading"><p class="tag">EL PROGRAMA</p><h2>3 módulos.<br><em>6 encuentros.</em></h2><p>Una formación cívica, plural y no partidista, pensada para aprender en comunidad.</p></div>
+      <div class="module-list">
+        <article class="module m1"><div class="module-number">01</div><div><h3>Ser joven en Guatemala</h3><ul><li><strong>Encuentro 1</strong> Juventudes en Guatemala: realidades, desafíos y oportunidades.</li><li><strong>Encuentro 2</strong> Gobernanza juvenil, liderazgo y derechos.</li></ul></div></article>
+        <article class="module m2"><div class="module-number">02</div><div><h3>Ciudadanía y participación</h3><ul><li><strong>Encuentro 3</strong> Democracia y participación ciudadana.</li><li><strong>Encuentro 4</strong> Incidencia juvenil y espacios de toma de decisiones.</li></ul></div></article>
+        <article class="module m3"><div class="module-number">03</div><div><h3>Juventudes y procesos electorales</h3><ul><li><strong>Encuentro 5</strong> Conociendo el sistema electoral guatemalteco.</li><li><strong>Encuentro 6</strong> Participación electoral informada y pensamiento crítico.</li></ul></div></article>
+      </div>
+      <div class="recommendations"><div><h3>Antes de conectarte</h3><p>Buscá una conexión estable, reservá una hora y prepará tus preguntas. Los detalles de acceso se enviarán por correo.</p></div><a class="primary" href="#inscripcion">Ir a la inscripción ↗</a></div>
+    </section>
+  </main>
+  <footer><a href="/"><img src="/assets/logo-jet.svg" alt="JET"></a><span>Juventudes en Expansión Territorial</span><a href="mailto:javi@somosjet.me">Contacto</a></footer>
+</body>
+</html>
