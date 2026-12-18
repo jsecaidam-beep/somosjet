@@ -120,7 +120,10 @@ def hero():
     d.ellipse((1160,33,1173,46),fill=C["violet"])
     starburst(d,1095,100,15,65,C["pink"],8,16)
     write(d,(64,50),"SOY JUVENTUD JET / INSCRIPCIONES",26,C["ink"])
-    write(d,(55,155),"06",350,C["pink"],shadow=(15,17,C["ink"]))
+    # The celebratory word replaces the oversized 06, but stays within the left column.
+    # Deliberate two-line typesetting gives the exclamation room to breathe on mobile.
+    write(d,(55,183),"¡YEPEEEEE",104,C["pink"],shadow=(8,9,C["ink"]),max_width=490)
+    write(d,(60,291),"IIIIII!",142,C["pink"],shadow=(9,10,C["ink"]),max_width=330)
     d.line([(43,670),(138,634),(214,651),(294,623),(374,636)],fill=C["ink"],width=5,joint="curve")
     sticker(im,["¡YA ESTÁS","DENTRO!"],(420,366),100,-5,C["ink"],C["white"],28,730)
     d=ImageDraw.Draw(im)
