@@ -8,15 +8,15 @@ Micrositio de inscripción e información del proceso formativo **SOY JUVENTUD J
 - **Colores oficiales del manual de identidad:** Azul Silicon Valley #3F8EFC, Amarillo Google #FFBC0A, Verde Placa Base #006B3F, Crepúsculo Violeta #3D348B y Rojo Rubí #EC0868.
 - **Tipografías del manual:** New Nord Wide Heavy (titulares) y Deuterium Variable (textos). Son fuentes con licencia. El CSS intenta cargarlas **localmente** si están instaladas; en los demás dispositivos usa las fuentes ya alojadas en el sitio como alternativa. Para mostrarlas exactamente en todos los dispositivos, publicar un proyecto web de Adobe Fonts autorizado por JET y agregar su kit CSS. No extraer ni subir las fuentes incrustadas en el PDF.
 - **Iconos y símbolos:** symbols.svg contiene todos los iconos vectoriales. Los patrones geométricos y garabatos son SVG/CSS, no emojis.
-- **Texturas:** texture-grain.svg y texture-fibers.svg para grano de impresión, fibras de papel, ruido analógico y patrones halftone; todos locales y vectoriales.
-- **Movimiento:** motion.css añade entrada editorial, recortes tipográficos, órbitas, parallax al desplazarse, doble ticker, trazos SVG progresivos, índice de navegación activo, tarjetas con tilt sutil, revelado secuencial de seis sesiones, transiciones de formulario y colores dinámicos por paso. El código usa requestAnimationFrame y respeta prefers-reduced-motion.
+- **Texturas fotográficas:** dos escaneos de papel libres para uso en sitios web, alojados en Unsplash CDN y solicitados en 900 px / calidad 50–52: [João Vítor Duarte, papel reciclado](https://unsplash.com/photos/k4Lt0CjUnb0) y [Ayush Design, papel beige](https://unsplash.com/photos/aWBT9CO386c). Licencia: [Unsplash License](https://unsplash.com/license). Se usan como fondos estáticos y sutiles mediante `background-image` y `background-blend-mode`; no hay filtros SVG de turbulencia ni ruido animado. Dependencia externa: las imágenes requieren acceso a Unsplash CDN; si se desea evitarlo, descargar, optimizar y alojar copias autorizadas en el repositorio.
+- **Movimiento optimizado:** entrada tipográfica de una sola ejecución, un ticker continuo solo en escritorio, trazos SVG que se dibujan una vez, revelado de tarjetas por IntersectionObserver, secuencia de seis sesiones, transiciones del formulario y colores por paso. Se eliminaron el grano fijo animado, parallax de scroll, tilt con pointermove, rotaciones gigantes permanentes y la cortina de pantalla. Barra de progreso mediante `transform:scaleX`, con `requestAnimationFrame` y respeto por `prefers-reduced-motion`. La fluidez real debe comprobarse en Safari/iPhone y dispositivos modestos.
 - **Narrativa:** portada SOY JUVENTUD JET → qué aprenderás → cómo funciona la formación → tres módulos y seis sesiones → inscripción.
 - **Responsive:** diseñado para móvil y escritorio. Sin dependencias JS externas.
 
 ## Programa formativo
 Fuente: programa formativo de JET.
 
-**3 módulos, 6 encuentros virtuales de 60 minutos**:
+**3 módulos, 6 sesiones de formación de 60 minutos**. Modalidad principalmente virtual; primer encuentro presencial por confirmar. No anunciar “100% en línea” hasta definirlo:
 1. Ser joven en Guatemala: juventudes, realidades y gobernanza juvenil.
 2. Ciudadanía y participación: democracia e incidencia juvenil.
 3. Juventudes y procesos electorales: sistema electoral guatemalteco y participación informada.
