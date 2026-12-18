@@ -10,17 +10,19 @@ const success = document.getElementById('form-success');
 const successMessage = document.getElementById('success-message');
 const availability = document.getElementById('availability');
 const endpointValue = String(window.SOY_JET_ENDPOINT || '').trim();
-const endpoint = endpointValue ? new URL(endpointValue) : null;
-const validEndpoint = !!endpoint && endpoint.protocol === 'https:' && endpoint.hostname === 'script.google.com' && /^\/macros\/s\/[^/]+\/exec$/.test(endpoint.pathname);
+let endpoint = null;
+try { endpoint = endpointValue ? new URL(endpointValue) : null; } catch (_) { /* Invalid configuration. */ }
+const validEndpoint = !!endpoint && endpoint.protocol === 'https:' &&
+  endpoint.hostname === 'script.google.com' &&
+  /^\/(?:macros\/s|a\/macros\/[a-z0-9.-]+\/s)\/[A-Za-z0-9_-]+\/exec$/.test(endpoint.pathname);
 if (!validEndpoint) {
   availability.textContent = 'INSCRIPCIONES PRÓXIMAMENTE';
   status.textContent = 'Estamos preparando el registro. Vuelve pronto.';
   return;
 }
-availability.textContent = 'INSCRIPCIONES ABIERTAS';
-submit.disabled = false;
-label.textContent = 'Confirmar mi inscripción';
-status.textContent = 'Te enviaremos un correo después de registrar tu inscripción.';
+// A configured URL alone is not proof the public endpoint is working.
+availability.textContent = 'VERIFICANDO INSCRIPCIONES';
+status.textContent = 'Comprobando la disponibilidad del formulario…';
 let busy = false;
 let previous = null;
 const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
@@ -41,6 +43,20 @@ function jsonp(params,timeout=7500){
   script.src=url.href;document.head.appendChild(script);
  });
 }
+async function checkAvailability(){
+ try {
+  const response = await jsonp({action:'ready'},10000);
+  if(response.protocol !== 'soyjet-v1' || response.result !== 'ready') throw new Error('unavailable');
+  availability.textContent = 'INSCRIPCIONES ABIERTAS';
+  submit.disabled = false;
+  label.textContent = 'Confirmar mi inscripción';
+  status.textContent = 'Al finalizar recibirás un correo de confirmación si Google permite enviarlo.';
+ } catch (_) {
+  availability.textContent = 'INSCRIPCIONES PRÓXIMAMENTE';
+  status.textContent = 'No pudimos conectar con el registro. Intenta recargar la página más tarde.';
+ }
+}
+checkAvailability();
 async function receipt(id){
  const deadline=Date.now()+35000;let count=0;
  while(Date.now()<deadline){
