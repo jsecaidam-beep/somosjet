@@ -76,7 +76,12 @@ async function checkAvailability(){
   availability.textContent='REGISTRO TEMPORALMENTE NO DISPONIBLE';
   submit.disabled=true;
   label.textContent='REGISTRO NO DISPONIBLE';
-  status.textContent='La conexión con el registro de Google no está funcionando. El equipo JET está revisando el acceso. No es un problema de tu dispositivo.';
+  const reason=String(err&&err.message||'');
+  const code=reason==='post-not-reaching-backend'?'JET-P02':
+    reason==='sheet-unavailable'?'JET-S01':
+    reason==='unexpected-response'?'JET-A01':
+    reason==='timeout'?'JET-N01':'JET-N02';
+  status.textContent='No se pudo verificar la conexión con Google ('+code+'). JET está revisando el registro; no es un problema de tu dispositivo.';
  }
 }
 checkAvailability();
