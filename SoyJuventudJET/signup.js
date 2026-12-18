@@ -45,12 +45,29 @@ function jsonp(params,timeout=7500){
  });
 }
 async function checkAvailability(){
- // Unlike action=ready, this actually tests whether Apps Script can READ the Sheet.
- // A random UUID cannot match a participant registration.
+ // Read probe: test the real Sheet without accessing any participant data.
+ // Write probe: intentionally invalid submission with NO personal data; the
+ // backend caches its validation error but creates no row and sends no email.
+ // Only enable registrations when both GET and POST actually reach Apps Script.
  try {
   const probeId=crypto.randomUUID();
   const response=await jsonp({action:'status',requestId:probeId},12000);
   if(response.protocol!=='soyjet-v1' || response.requestId!==probeId || response.result!=='pending') throw new Error('sheet-unavailable');
+  await fetch(endpoint.href,{
+    method:'POST',body:new URLSearchParams({requestId:probeId,website:'health-check'}),
+    mode:'no-cors',redirect:'follow',referrerPolicy:'no-referrer'
+  });
+  let confirmed=false;
+  for(let i=0;i<5;i++){
+    await wait(i===0?850:1300);
+    const result=await jsonp({action:'status',requestId:probeId},9000);
+    if(result.protocol!=='soyjet-v1'||result.requestId!==probeId)throw new Error('invalid-response');
+    if(result.result==='error' && result.message==='Revisa los datos del formulario.'){
+      confirmed=true;break;
+    }
+    if(result.result!=='pending')throw new Error('probe-rejected');
+  }
+  if(!confirmed)throw new Error('post-not-reaching-backend');
   availability.textContent='INSCRIPCIONES ABIERTAS';
   submit.disabled=false;
   label.textContent='Confirmar mi inscripción';
