@@ -8,7 +8,7 @@ Micrositio de inscripción e información del proceso formativo **SOY JUVENTUD J
 
 - **Colores oficiales del manual de identidad:** Azul Silicon Valley #3F8EFC, Amarillo Google #FFBC0A, Verde Placa Base #006B3F, Crepúsculo Violeta #3D348B y Rojo Rubí #EC0868.
 - **Tipografías del manual:** New Nord Wide Heavy (titulares) y Deuterium Variable (textos). Son fuentes con licencia. El CSS intenta cargarlas **localmente** si están instaladas; en los demás dispositivos usa las fuentes ya alojadas en el sitio como alternativa. Para mostrarlas exactamente en todos los dispositivos, publicar un proyecto web de Adobe Fonts autorizado por JET y agregar su kit CSS. No extraer ni subir las fuentes incrustadas en el PDF.
-- **Iconos y símbolos:** symbols.svg contiene todos los iconos vectoriales. Los patrones geométricos y garabatos son SVG/CSS, no emojis.
+- **Iconos y símbolos:** symbols.svg contiene todos los iconos vectoriales. Los patrones geométricos y garabatos son SVG/CSS, no emojis. El cartel de inscripción conserva la frase **“100% EN LÍNEA.”** con la anotación roja **“¿o no?”** en Caveat (Google Fonts, licencia OFL) y un subrayado SVG, como guiño editorial a una posible sesión presencial, sin anunciar fechas o modalidad definitiva.
 - **Texturas fotográficas:** dos escaneos de papel libres para uso en sitios web, alojados en Unsplash CDN y solicitados en 900 px / calidad 50–52: [João Vítor Duarte, papel reciclado](https://unsplash.com/photos/k4Lt0CjUnb0) y [Ayush Design, papel beige](https://unsplash.com/photos/aWBT9CO386c). Licencia: [Unsplash License](https://unsplash.com/license). Se usan como fondos estáticos y sutiles mediante `background-image` y `background-blend-mode`; no hay filtros SVG de turbulencia ni ruido animado. Dependencia externa: las imágenes requieren acceso a Unsplash CDN; si se desea evitarlo, descargar, optimizar y alojar copias autorizadas en el repositorio.
 - **Movimiento optimizado:** entrada tipográfica de una sola ejecución, un ticker continuo solo en escritorio, trazos SVG que se dibujan una vez, revelado de tarjetas por IntersectionObserver, secuencia de seis sesiones, transiciones del formulario y colores por paso. Se eliminaron el grano fijo animado, parallax de scroll, tilt con pointermove, rotaciones gigantes permanentes y la cortina de pantalla. Barra de progreso mediante `transform:scaleX`, con `requestAnimationFrame` y respeto por `prefers-reduced-motion`. La fluidez real debe comprobarse en Safari/iPhone y dispositivos modestos.
 - **Narrativa:** portada SOY JUVENTUD JET → qué aprenderás → cómo funciona la formación → tres módulos y seis sesiones → inscripción.
@@ -17,7 +17,7 @@ Micrositio de inscripción e información del proceso formativo **SOY JUVENTUD J
 ## Programa formativo
 Fuente: programa formativo de JET.
 
-**3 módulos, 6 sesiones de formación de 60 minutos**. No se anuncia una modalidad específica hasta definirla; el material público se centra en el contenido y el número de sesiones:
+**3 módulos, 6 sesiones de formación de 60 minutos**. El cartel incluye la broma visual “100% EN LÍNEA. ¿o no?”; el resto del contenido evita prometer una modalidad definitiva:
 1. Ser joven en Guatemala: juventudes, realidades y gobernanza juvenil.
 2. Ciudadanía y participación: democracia e incidencia juvenil.
 3. Juventudes y procesos electorales: sistema electoral guatemalteco y participación informada.
@@ -38,12 +38,13 @@ Los horarios son franjas de disponibilidad, no la duración de cada sesión. Cad
 Hoja privada: https://docs.google.com/spreadsheets/d/1rtbHVNXQZMjxQ7YdnkGyT27WVuSG1ATDdIsmvHj5-f0/edit
 
 Para activarlo:
-1. Desde la cuenta autorizada de JET, crear un proyecto en https://script.google.com llamado Soy Juventud JET | Inscripciones.
-2. Copiar el código completo de google-apps-script.js en Code.gs.
-3. Implementar como **Aplicación web**, ejecutar como la cuenta propietaria y permitir el acceso al receptor. Autorizar los permisos de Sheets y MailApp.
-4. Copiar la URL /exec a window.SOY_JET_ENDPOINT en config.js.
-5. Probar con datos consentidos y verificar la fila en la hoja, los días en I-K, el horario en L, el estado en O y la fecha en P; comprobar que el correo se recibió.
-6. Retirar el registro de prueba, comprobar en móvil y no publicar la hoja.
+1. Iniciar sesión como **javi@somosjet.me** y abrir la [hoja de inscripciones](https://docs.google.com/spreadsheets/d/1rtbHVNXQZMjxQ7YdnkGyT27WVuSG1ATDdIsmvHj5-f0/edit). La hoja **ya existe** y no se debe duplicar.
+2. Ir a **Extensiones → Apps Script**. Ponerle el nombre `Soy Juventud JET | Registro` al proyecto asociado.
+3. Abrir `Código.gs`, borrar el contenido de ejemplo y pegar **todo** el código de [google-apps-script.js](./google-apps-script.js). Guardar. El `spreadsheetId` ya coincide con la hoja existente.
+4. Seleccionar **Implementar → Nueva implementación → Tipo: Aplicación web**. Ejecutar como **Yo (javi@somosjet.me)** y acceso **Cualquier persona**. Google solicitará autorización para Sheets y MailApp. Si la cuenta de Workspace bloquea el acceso anónimo, será necesario un backend alternativo: **no** habilitar el registro sin él.
+5. Copiar la URL terminada en `/exec` que devuelve Apps Script. Colocarla en `window.SOY_JET_ENDPOINT` de [config.js](./config.js) y publicar los cambios de GitHub Pages. También se puede enviar la URL al asistente para que actualice la configuración.
+6. Hacer una inscripción de prueba con un correo propio y datos autorizados. Verificar fila nueva (días I–K, horario L, correo O = `Enviado`, fecha P) y recepción del mensaje. El backend reporta `emailSent` y la web muestra una advertencia si el registro se guardó pero el correo falló.
+7. Retirar la fila de prueba, comprobar en móvil y **mantener privada la hoja**. No compartir permisos públicos de lectura sobre la hoja.
 
 Esquema de la hoja: A fecha, B UUID, C nombre, D teléfono, E correo, F departamento, G municipio, H edad, I-K tres días, L horario, M consentimiento, N estado, O correo de confirmación, P fecha de envío.
 
