@@ -1,0 +1,68 @@
+name: JET public registration diagnostic
+on:
+  push:
+    paths:
+      - .github/workflows/jet-backend-diagnostic.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-endpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate non-personal probe
+        shell: bash
+        run: |
+          echo "REQUEST_ID=$(python3 -c 'import uuid; print(uuid.uuid4())')" >> "$GITHUB_ENV"
+          echo "ENDPOINT=$(sed -n "s/^window.SOY_JET_ENDPOINT = '\(.*\)';/\1/p" SoyJuventudJET/config.js)" >> "$GITHUB_ENV"
+      - name: Public GET must read Sheet
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --max-time 25 -fsSL -G "$ENDPOINT" --data-urlencode "action=status" --data-urlencode "requestId=$REQUEST_ID" --data-urlencode "callback=soyjet_probe" -o /tmp/jet-get.txt
+          python3 - <<'PY'
+          import json
+          text=open('/tmp/jet-get.txt').read()
+          if not (text.startswith('soyjet_probe(') and text.endswith(');')):
+              print('GET endpoint returned non-JSONP content:',repr(text[:140]))
+              raise SystemExit(1)
+          data=json.loads(text[len('soyjet_probe('):-2])
+          print('GET status:',data.get('result'), 'protocol:',data.get('protocol'))
+          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='pending'
+          PY
+      - name: Public POST must reach Apps Script
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --max-time 30 -fsSL "$ENDPOINT" --data-urlencode "requestId=$REQUEST_ID" --data-urlencode "website=health-check" -o /tmp/jet-post.txt
+          python3 - <<'PY'
+          import json
+          text=open('/tmp/jet-post.txt').read()
+          try: data=json.loads(text)
+          except ValueError:
+              print('POST endpoint returned non-JSON content:',repr(text[:140]))
+              raise
+          print('POST status:',data.get('result'), 'message:',data.get('message'))
+          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='error'
+          assert data.get('message')=='Revisa los datos del formulario.'
+          PY
+      - name: Verify error receipt without creating a row
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --max-time 25 -fsSL -G "$ENDPOINT" --data-urlencode "action=status" --data-urlencode "requestId=$REQUEST_ID" --data-urlencode "callback=soyjet_probe" -o /tmp/jet-after.txt
+          python3 - <<'PY'
+          import json
+          text=open('/tmp/jet-after.txt').read()
+          if not (text.startswith('soyjet_probe(') and text.endswith(');')):
+              print('Status returned non-JSONP content:',repr(text[:140]))
+              raise SystemExit(1)
+          data=json.loads(text[len('soyjet_probe('):-2])
+          print('Receipt status:',data.get('result'),'message:',data.get('message'))
+          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='error'
+          assert data.get('message')=='Revisa los datos del formulario.'
+          PY
