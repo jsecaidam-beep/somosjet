@@ -104,7 +104,7 @@ function sendConfirmation_(sheet,row) {
         </td></tr>
         <tr><td style="padding:34px 28px 39px;background-color:#ffbc0a;color:#171717;">
           <div style="font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:22px;">CONFIRMACIÓN OFICIAL / 2027</div>
-          <div style="font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:clamp(48px,10vw,74px);font-weight:900;line-height:.94;letter-spacing:-3px;">¡YA ESTÁS<br><span style="color:#ec0868;">DENTRO!</span></div>
+          <div style="font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:52px;font-weight:900;line-height:.94;letter-spacing:-3px;">¡YA ESTÁS<br><span style="color:#ec0868;">DENTRO!</span></div>
           <div style="margin-top:22px;display:inline-block;padding:9px 14px;background-color:#171717;color:#ffffff;font-size:12px;font-weight:900;letter-spacing:1px;transform:rotate(-2deg);">TU VOZ CUENTA ✳</div>
         </td></tr>
         <tr><td style="padding:34px 28px 27px;background-color:#f7f6f1;">
