@@ -1,89 +1,198 @@
-"""Original JET email collage assets: subtle print grain, ink, scribbles and cutouts.
-No third-party images, fonts or textures are redistributed.
+"""Original Soy Juventud JET email artwork: printed-paper collage and editorial objects.
+All shapes/textures are programmatically drawn, no external image licensing or tracking.
+Run: python SoyJuventudJET/jet_email_art.py
 """
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from pathlib import Path
 import random, math, os
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent
+OUT = Path(os.environ.get("JET_ASSET_OUT", str(ROOT / "assets")))
+OUT.mkdir(parents=True, exist_ok=True)
 random.seed(2027)
-ROOT=Path(__file__).resolve().parent
-OUT=Path(os.environ.get('JET_ASSET_OUT',str(ROOT)))
-OUT.mkdir(parents=True,exist_ok=True)
-C={'violet':'#3d348b','blue':'#3f8efc','yellow':'#ffbc0a','green':'#006b3f','pink':'#ec0868','ink':'#171717','paper':'#f7f6f1','white':'#ffffff'}
-def font(n):
-    for p in [ROOT.parent/'assets'/'font-8.ttf',Path('/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf')]:
-        if p.exists():return ImageFont.truetype(str(p),n)
+C = {
+    "violet": "#3d348b", "blue": "#3f8efc", "sky": "#70c4fa",
+    "yellow": "#ffbc0a", "lemon": "#ffe84c", "green": "#129864",
+    "pink": "#ec0868", "hotpink": "#f50b79", "ink": "#171717",
+    "paper": "#f7f6f1", "white": "#ffffff",
+}
+
+def font(size):
+    choices = [
+        ROOT.parent / "assets" / "font-8.ttf",
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf"),
+    ]
+    for path in choices:
+        if path.exists():
+            return ImageFont.truetype(str(path), size)
     return ImageFont.load_default()
-def grain(im,amount=3.4,spots=3000):
-    import numpy as np
-    a=np.asarray(im.convert('RGB')).astype('int16')
-    n=np.random.default_rng(2027).normal(0,amount,(a.shape[0],a.shape[1],1))
-    im=Image.fromarray(np.clip(a+n,0,255).astype('uint8'),'RGB')
-    d=ImageDraw.Draw(im,'RGBA');w,h=im.size
-    for _ in range(spots):
-        x=random.randrange(w);y=random.randrange(h)
-        r=random.choice([0,0,0,1,1,2])
-        d.ellipse((x,y,x+r,y+r),fill=(27,22,19,random.randint(7,29)))
-    for _ in range(70):
-        x=random.randrange(w);y=random.randrange(h)
-        d.line([(x,y),(x+random.randrange(-14,15),y+random.randrange(-5,6))],fill=(31,23,18,random.randint(6,24)),width=1)
-    return im
-def text(im,pos,value,size,color,shadow=None):
-    layer=Image.new('RGBA',im.size);d=ImageDraw.Draw(layer);f=font(size);x,y=pos
-    if shadow:d.text((x+shadow[0],y+shadow[1]),value,font=f,fill=shadow[2])
-    d.text((x,y),value,font=f,fill=color)
-    im.paste(layer,(0,0),layer)
-def checker():
-    size=38;im=Image.new('RGBA',(size*14,size*7));d=ImageDraw.Draw(im)
-    for j in range(7):
-        for i in range(14):
-            d.rectangle((i*size,j*size,(i+1)*size,(j+1)*size),fill=C['ink'] if (i+j)%2==0 else C['paper'])
-    return im
-def paste_rotated(im,src,angle,pos):
-    src=src.rotate(angle,Image.Resampling.BICUBIC,expand=True)
-    im.paste(src,pos,src)
+
+def fit(draw, label, max_width, max_size, min_size=24):
+    for size in range(max_size, min_size - 1, -2):
+        f = font(size)
+        if draw.textbbox((0,0), label, font=f)[2] <= max_width:
+            return f
+    return font(min_size)
+
+def write(draw, xy, value, size, color, shadow=None, max_width=None, spacing=0):
+    f = fit(draw, value, max_width, size) if max_width else font(size)
+    if shadow:
+        draw.text((xy[0]+shadow[0], xy[1]+shadow[1]), value, font=f, fill=shadow[2])
+    draw.text(xy, value, font=f, fill=color)
+    return f
+
+def paper(im, strength=2.5, dots=2800):
+    arr = np.asarray(im.convert("RGB")).astype(np.int16)
+    noise = np.random.default_rng(2027).normal(0, strength, (arr.shape[0], arr.shape[1], 1))
+    arr = np.uint8(np.clip(arr + noise, 0, 255))
+    result = Image.fromarray(arr, "RGB")
+    d = ImageDraw.Draw(result, "RGBA")
+    w, h = result.size
+    for _ in range(dots):
+        x = random.randrange(w)
+        y = random.randrange(h)
+        r = random.choices((0,1,2), (8,4,1))[0]
+        d.ellipse((x,y,x+r,y+r), fill=(15,12,10,random.randint(9,31)))
+    for _ in range(max(35,dots//75)):
+        x = random.randrange(w)
+        y = random.randrange(h)
+        d.line((x,y,x+random.randint(-19,19),y+random.randint(-5,5)),fill=(30,24,20,random.randint(9,30)),width=1)
+    return result
+
+def save(im, name):
+    im = paper(im)
+    path = OUT / name
+    im.quantize(colors=128, method=Image.Quantize.FASTOCTREE).save(path, optimize=True)
+    print(name, path.stat().st_size, "bytes")
+
+def rings(d, cx, cy, radii, stroke, width):
+    for r in radii:
+        d.ellipse((cx-r,cy-r,cx+r,cy+r),outline=stroke,width=width)
+
+def starburst(d,cx,cy,r1=19,r2=105,color=None,arms=10,width=23):
+    for i in range(arms):
+        angle=math.pi*2*i/arms
+        d.line((cx+math.cos(angle)*r1,cy+math.sin(angle)*r1,
+                cx+math.cos(angle)*r2,cy+math.sin(angle)*r2),
+               fill=color or C["pink"],width=width)
+    d.ellipse((cx-r1,cy-r1,cx+r1,cy+r1),fill=color or C["pink"])
+
+def sticker(im, lines, xy, size, angle=0, bg=None, fg=None, pad=30, width=750):
+    bg=bg or C["ink"];fg=fg or C["white"]
+    height=pad*2 + int(size*1.16)*len(lines)
+    layer=Image.new("RGBA",(width+34,height+34),(0,0,0,0))
+    d=ImageDraw.Draw(layer)
+    d.polygon(((15,18),(width+18,14),(width+28,height+20),(17,height+24)),fill=(0,0,0,190))
+    d.polygon(((0,0),(width,0),(width,height),(0,height)),fill=bg)
+    for j,line in enumerate(lines):
+        write(d,(pad,pad+j*int(size*1.16)),line,size,fg,max_width=width-2*pad)
+    layer=layer.rotate(angle,resample=Image.Resampling.BICUBIC,expand=True)
+    im.paste(layer,xy,layer)
+
+def checker_disc(im,cx,cy,r,tile=48):
+    w=h=r*2
+    checker=Image.new("RGB",(w,h),C["white"])
+    d=ImageDraw.Draw(checker)
+    for j in range(math.ceil(h/tile)):
+        for i in range(math.ceil(w/tile)):
+            if (i+j)%2==0:
+                d.rectangle((i*tile,j*tile,(i+1)*tile,(j+1)*tile),fill=C["ink"])
+    mask=Image.new("L",(w,h),0)
+    ImageDraw.Draw(mask).ellipse((0,0,w-1,h-1),fill=255)
+    im.paste(checker,(cx-r,cy-r),mask)
+
+def five_star(d,cx,cy,outer=130,inner=56,color=None,rotation=-math.pi/2):
+    points=[]
+    for i in range(10):
+        angle=rotation+i*math.pi/5
+        r=outer if i%2==0 else inner
+        points.append((cx+r*math.cos(angle),cy+r*math.sin(angle)))
+    d.polygon(points,fill=color or C["yellow"])
+
 def hero():
-    im=Image.new('RGB',(1200,720),C['yellow']);d=ImageDraw.Draw(im)
-    for r,w in [(455,35),(352,27),(255,24),(163,22),(74,22)]:
-        cx,cy=1080,135
-        d.ellipse((cx-r,cy-r,cx+r,cy+r),outline=C['ink'],width=w)
-    paste_rotated(im,checker(),-8,(700,465));d=ImageDraw.Draw(im)
-    d.line([(25,125),(138,106),(270,121),(366,98)],fill=C['ink'],width=4,joint='curve')
-    d.line([(1040,46),(1020,88),(1058,125),(1030,176)],fill=C['ink'],width=7,joint='curve')
-    d.line([(44,605),(138,556),(220,563),(325,597),(390,576)],fill=C['ink'],width=5,joint='curve')
-    d.ellipse((54,50,69,65),fill=C['pink']);d.ellipse((83,49,95,61),fill=C['violet'])
-    cx,cy=1095,97
-    for i in range(12):
-        a=math.pi*i/6;r0=20;r1=75 if i%2==0 else 61
-        d.line((cx+math.cos(a)*r0,cy+math.sin(a)*r0,cx+math.cos(a)*r1,cy+math.sin(a)*r1),fill=C['pink'],width=15)
-    d.ellipse((cx-12,cy-12,cx+12,cy+12),fill=C['pink'])
-    text(im,(70,52),'SOY JUVENTUD JET  /  INSCRIPCIONES',27,C['ink'])
-    text(im,(61,185),'¡YA ESTÁS',132,C['ink'])
-    text(im,(58,310),'DENTRO!',174,C['pink'],shadow=(11,13,C['ink']))
-    tape=Image.new('RGBA',(730,88));td=ImageDraw.Draw(tape)
-    td.polygon([(4,7),(718,0),(728,79),(13,88)],fill=C['ink'])
-    td.text((32,18),'INSCRIPCIÓN CONFIRMADA  ↗',font=font(33),fill=C['white'])
-    paste_rotated(im,tape,3,(62,535))
+    im=Image.new("RGB",(1200,760),C["sky"])
     d=ImageDraw.Draw(im)
-    d.rectangle((1040,568,1166,686),fill=C['violet'])
-    d.ellipse((1063,586,1144,666),outline=C['paper'],width=11)
-    d.ellipse((1090,613,1116,640),fill=C['pink'])
-    d.line((45,700,1160,700),fill=C['ink'],width=3)
-    return grain(im,3.4,4100)
-def divider():
-    im=Image.new('RGB',(1200,210),C['paper']);d=ImageDraw.Draw(im)
-    for x in range(-20,1300,46):
-        d.polygon([(x,110),(x+22,110),(x+5,210),(x-17,210)],fill=C['ink'])
-    d.rectangle((0,0,1200,103),fill=C['violet'])
-    for r in (170,120,70):
-        d.ellipse((890-r,55-r,890+r,55+r),outline=C['yellow'],width=14)
-    pts=[(int(120+t*5.8),int(53+26*math.sin(t*.13)+10*math.sin(t*.29))) for t in range(140)]
-    d.line(pts,fill=C['paper'],width=6,joint='curve')
-    for i in range(8):
-        a=math.pi*i/4;x,y=1080,42
-        d.line((x+math.cos(a)*10,y+math.sin(a)*10,x+math.cos(a)*40,y+math.sin(a)*40),fill=C['pink'],width=9)
-    return grain(im,2.8,1400)
-if __name__=='__main__':
-    for name,img in [('email-hero.png',hero()),('email-divider.png',divider())]:
-        p=OUT/name
-        img.quantize(colors=128,method=Image.Quantize.FASTOCTREE).save(p,optimize=True)
-        print(name,p.stat().st_size,'bytes')
+    d.rectangle((0,0,1200,12),fill=C["pink"])
+    d.rectangle((0,747,1200,760),fill=C["ink"])
+    rings(d,910,347,[325,267,207,149,88,27],C["ink"],23)
+    d.ellipse((1160,33,1173,46),fill=C["violet"])
+    starburst(d,1095,100,15,65,C["pink"],8,16)
+    write(d,(64,50),"SOY JUVENTUD JET / INSCRIPCIONES",26,C["ink"])
+    write(d,(55,155),"06",350,C["pink"],shadow=(15,17,C["ink"]))
+    d.line([(43,670),(138,634),(214,651),(294,623),(374,636)],fill=C["ink"],width=5,joint="curve")
+    sticker(im,["¡YA ESTÁS","DENTRO!"],(420,366),100,-5,C["ink"],C["white"],28,730)
+    d=ImageDraw.Draw(im)
+    d.arc((800,564,1100,727),0,174,fill=C["pink"],width=11)
+    write(d,(770,653),"TU VOZ CUENTA ✳",43,C["pink"],shadow=(3,3,C["ink"]))
+    return im
+
+def ticker():
+    im=Image.new("RGB",(1200,146),C["blue"]);d=ImageDraw.Draw(im)
+    d.rectangle((0,0,1200,6),fill=C["ink"])
+    d.rectangle((0,140,1200,146),fill=C["ink"])
+    write(d,(36,30),"06 SESIONES",64,C["ink"])
+    starburst(d,468,74,4,18,C["ink"],4,6)
+    write(d,(520,30),"03 MÓDULOS",64,C["ink"])
+    starburst(d,973,74,4,18,C["ink"],4,6)
+    write(d,(1010,46),"60 MIN",39,C["ink"])
+    return im
+
+def module_one():
+    im=Image.new("RGB",(1200,385),C["lemon"]);d=ImageDraw.Draw(im)
+    d.rectangle((0,0,1200,9),fill=C["pink"])
+    write(d,(45,30),"01",174,C["ink"])
+    write(d,(305,45),"MÓDULO 01 / 03",29,C["ink"])
+    write(d,(305,101),"SER JOVEN",91,C["ink"],max_width=700)
+    write(d,(305,200),"EN GUATEMALA",91,C["ink"],max_width=760)
+    starburst(d,1040,151,24,116,C["pink"],9,29)
+    d.arc((895,17,1150,310),193,351,fill=C["violet"],width=10)
+    d.arc((936,35,1136,294),188,358,fill=C["violet"],width=7)
+    d.line([(305,320),(932,320)],fill=C["ink"],width=3)
+    return im
+
+def module_two():
+    im=Image.new("RGB",(1200,385),C["sky"]);d=ImageDraw.Draw(im)
+    d.rectangle((0,0,1200,9),fill=C["violet"])
+    write(d,(45,30),"02",174,C["ink"])
+    write(d,(305,45),"MÓDULO 02 / 03",29,C["ink"])
+    write(d,(305,105),"CIUDADANÍA",86,C["ink"],max_width=670)
+    write(d,(305,201),"Y PARTICIPACIÓN",86,C["ink"],max_width=700)
+    rings(d,1050,178,[158,119,79,40,9],C["ink"],14)
+    d.polygon([(980,235),(1150,278),(1074,304),(1053,360)],fill=C["ink"])
+    d.polygon([(965,224),(1136,265),(1057,290),(1039,347)],fill=C["pink"])
+    d.line([(305,320),(910,320)],fill=C["ink"],width=3)
+    return im
+
+def module_three():
+    im=Image.new("RGB",(1200,385),"#f22c8d")
+    checker_disc(im,1070,183,183,38)
+    d=ImageDraw.Draw(im)
+    d.rectangle((0,0,1200,9),fill=C["ink"])
+    write(d,(45,30),"03",174,C["white"])
+    write(d,(305,45),"MÓDULO 03 / 03",29,C["white"])
+    write(d,(305,104),"JUVENTUDES Y",86,C["white"],max_width=675)
+    write(d,(305,197),"PROCESOS ELECTORALES",75,C["white"],max_width=710)
+    five_star(d,930,268,105,45,C["yellow"])
+    d.line([(305,320),(900,320)],fill=C["white"],width=3)
+    return im
+
+def outro():
+    im=Image.new("RGB",(1200,490),C["green"])
+    checker_disc(im,1025,224,266,45)
+    d=ImageDraw.Draw(im)
+    d.rectangle((0,0,1200,8),fill=C["ink"])
+    write(d,(62,51),"04 / APRENDER TAMBIÉN ES COMPARTIR",27,C["white"])
+    write(d,(60,151),"SEIS SESIONES.",103,C["white"],shadow=(9,10,C["ink"]),max_width=850)
+    write(d,(60,279),"TU VOZ.",124,C["yellow"],shadow=(9,10,C["ink"]),max_width=780)
+    points=[(int(12+t*7.4),int(250+110*math.sin(t*.075))) for t in range(157)]
+    d.line(points,fill=C["white"],width=9,joint="curve")
+    return im
+
+if __name__=="__main__":
+    for name,fn in [
+        ("email-hero.png",hero),("email-divider.png",ticker),
+        ("email-module-01.png",module_one),("email-module-02.png",module_two),
+        ("email-module-03.png",module_three),("email-outro.png",outro),
+    ]:
+        save(fn(),name)
