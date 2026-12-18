@@ -9,12 +9,19 @@ const status = document.getElementById('form-status');
 const success = document.getElementById('form-success');
 const successMessage = document.getElementById('success-message');
 const availability = document.getElementById('availability');
-const endpointValue = String(window.SOY_JET_ENDPOINT || '').trim();
-let endpoint = null;
-try { endpoint = endpointValue ? new URL(endpointValue) : null; } catch (_) { /* Invalid configuration. */ }
-const validEndpoint = !!endpoint && endpoint.protocol === 'https:' &&
-  endpoint.hostname === 'script.google.com' &&
-  /^\/(?:macros\/s|a\/macros\/[a-z0-9.-]+\/s)\/[A-Za-z0-9_-]+\/exec$/.test(endpoint.pathname);
+const configuredEndpoints = [window.SOY_JET_ENDPOINT,
+  ...(Array.isArray(window.SOY_JET_FALLBACK_ENDPOINTS) ? window.SOY_JET_FALLBACK_ENDPOINTS : [])];
+const endpoints = [];
+for (const value of configuredEndpoints) {
+  try {
+    const candidate = new URL(String(value || '').trim());
+    if (candidate.protocol === 'https:' && candidate.hostname === 'script.google.com' &&
+        /^\/(?:macros\/s|a\/macros\/[a-z0-9.-]+\/s)\/[A-Za-z0-9_-]+\/exec$/.test(candidate.pathname) &&
+        !endpoints.some(item => item.href === candidate.href)) endpoints.push(candidate);
+  } catch (_) { /* Skip malformed fallback URLs. */ }
+}
+let endpoint = endpoints[0] || null;
+const validEndpoint = endpoints.length > 0;
 if (!validEndpoint) {
   availability.textContent = 'INSCRIPCIONES PRÓXIMAMENTE';
   status.textContent = 'Estamos preparando el registro. Vuelve pronto.';
@@ -80,48 +87,54 @@ function postToAppsScript(data){
  }
  return ()=>frame.remove();
 }
-async function checkAvailability(){
- // Read probe: test the real Sheet without accessing any participant data.
- // Write probe: intentionally invalid submission with NO personal data; the
- // backend caches its validation error but creates no row and sends no email.
- // Only enable registrations when both GET and POST actually reach Apps Script.
+async function probeEndpoint(candidate) {
+ endpoint=candidate;
+ // A read-only status probe confirms the script can access its Sheet.
+ const probeId=crypto.randomUUID();
+ const response=await jsonp({action:'status',requestId:probeId},12000);
+ if(response.protocol!=='soyjet-v1' || response.requestId!==probeId || response.result!=='pending') throw new Error('sheet-unavailable');
+ // The POST probe contains no participant data, creates no row and sends no email.
+ const releaseProbe=postToAppsScript(new URLSearchParams({requestId:probeId,website:'health-check'}));
+ let confirmed=false;
  try {
-  const probeId=crypto.randomUUID();
-  const response=await jsonp({action:'status',requestId:probeId},12000);
-  if(response.protocol!=='soyjet-v1' || response.requestId!==probeId || response.result!=='pending') throw new Error('sheet-unavailable');
-  const releaseProbe=postToAppsScript(new URLSearchParams({requestId:probeId,website:'health-check'}));
-  let confirmed=false;
-  try{
-    for(let i=0;i<6;i++){
-      await wait(i===0?1100:1400);
-      const result=await jsonp({action:'status',requestId:probeId},9000);
-      if(result.protocol!=='soyjet-v1'||result.requestId!==probeId)throw new Error('invalid-response');
-      if(result.result==='error' && result.message==='Revisa los datos del formulario.'){
-        confirmed=true;break;
-      }
-      if(result.result!=='pending')throw new Error('probe-rejected');
-    }
-  }finally{releaseProbe();}
-  if(!confirmed)throw new Error('post-not-reaching-backend');
-  availability.textContent='INSCRIPCIONES ABIERTAS';
-  submit.disabled=false;
-  label.textContent='Confirmar mi inscripción';
-  status.textContent='Al finalizar recibirás un correo de confirmación.';
- } catch (err) {
-  availability.textContent='REGISTRO TEMPORALMENTE NO DISPONIBLE';
-  submit.disabled=true;
-  label.textContent='REGISTRO NO DISPONIBLE';
-  const reason=String(err&&err.message||'');
-  const code=reason==='post-not-reaching-backend'?'JET-P02':
-    reason==='sheet-unavailable'?'JET-S01':
-    reason==='unexpected-response'?'JET-A01':
-    reason==='timeout'?'JET-N01':
-    reason==='network'?'JET-N03':
-    reason==='invalid-response'?'JET-N04':
-    reason==='probe-rejected'?'JET-N05':
-    reason==='post-transport-failed'?'JET-P03':'JET-N02';
-  status.textContent='No se pudo verificar la conexión con Google ('+code+'). JET está revisando el registro; no es un problema de tu dispositivo.';
+  for(let i=0;i<6;i++){
+   await wait(i===0?1100:1400);
+   const result=await jsonp({action:'status',requestId:probeId},9000);
+   if(result.protocol!=='soyjet-v1'||result.requestId!==probeId)throw new Error('invalid-response');
+   if(result.result==='error' && result.message==='Revisa los datos del formulario.'){
+     confirmed=true;break;
+   }
+   if(result.result!=='pending')throw new Error('probe-rejected');
+  }
+ } finally {releaseProbe();}
+ if(!confirmed)throw new Error('post-not-reaching-backend');
+}
+async function checkAvailability(){
+ let lastError=null;
+ for(const candidate of endpoints) {
+  try {
+   await probeEndpoint(candidate);
+   availability.textContent='INSCRIPCIONES ABIERTAS';
+   submit.disabled=false;
+   label.textContent='Confirmar mi inscripción';
+   status.textContent='Al finalizar recibirás un correo de confirmación.';
+   return;
+  } catch(err) {lastError=err;}
  }
+ endpoint=endpoints[0]||null;
+ availability.textContent='REGISTRO TEMPORALMENTE NO DISPONIBLE';
+ submit.disabled=true;
+ label.textContent='REGISTRO NO DISPONIBLE';
+ const reason=String(lastError&&lastError.message||'');
+ const code=reason==='post-not-reaching-backend'?'JET-P02':
+   reason==='sheet-unavailable'?'JET-S01':
+   reason==='unexpected-response'?'JET-A01':
+   reason==='timeout'?'JET-N01':
+   reason==='network'?'JET-N03':
+   reason==='invalid-response'?'JET-N04':
+   reason==='probe-rejected'?'JET-N05':
+   reason==='post-transport-failed'?'JET-P03':'JET-N02';
+ status.textContent='No se pudo verificar la conexión con Google ('+code+'). JET está revisando el registro; no es un problema de tu dispositivo.';
 }
 checkAvailability();
 async function receipt(id){
