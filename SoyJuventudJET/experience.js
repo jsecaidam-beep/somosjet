@@ -8,7 +8,7 @@ let raf = 0;
 function updateProgress(){
   raf = 0;
   const max = Math.max(1,document.documentElement.scrollHeight-innerHeight);
-  if(progress)progress.style.width = (Math.min(1,Math.max(0,scrollY/max))*100).toFixed(2)+'%';
+  if(progress)progress.style.transform = 'scaleX('+Math.min(1,Math.max(0,scrollY/max)).toFixed(4)+')';
 }
 window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(updateProgress);},{passive:true});
 window.addEventListener('resize',updateProgress,{passive:true});
@@ -91,7 +91,7 @@ function updateRecap(){
  strong.textContent='TU DISPONIBILIDAD: ';
  recap.append(strong,document.createTextNode(name+' · '+days));
 }
-function goToStep(next){
+function goToStep(next,initial=false){
  if(next<1||next>3)return;
  current=next;
  const signupShell=document.querySelector('.signup-editorial');
@@ -103,7 +103,7 @@ function goToStep(next){
  if(next===3)updateRecap();
  const heading=steps[next-1].querySelector('h3');
  if(heading)heading.focus({preventScroll:true});
- if(window.innerWidth<800)document.querySelector('.form-panel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+ if(!initial&&window.innerWidth<800)document.querySelector('.form-panel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
 }
 form.querySelectorAll('[data-next]').forEach(button=>button.addEventListener('click',()=>{
  const next=Number(button.dataset.next);
@@ -120,16 +120,18 @@ form.addEventListener('submit',event=>{
  }
 },true);
 updateDays();
-goToStep(1);
+goToStep(1,true);
 
-/* Motion system: SVG line drawings, scroll-linked typography and editorial rails.
-   Use transforms only, throttle scroll with rAF, respect reduced motion. */
+/* Performance-first motion: reveal once, draw SVG once, update rail only when needed. */
 const railLinks=[...document.querySelectorAll('.rail-link')];
 const railSections=railLinks.map(link=>document.querySelector(link.getAttribute('href')));
+let lastActive=-1;
 function updateRail(){
   const cutoff=window.scrollY+window.innerHeight*.4;
   let active=0;
   railSections.forEach((section,i)=>{if(section&&section.offsetTop<=cutoff)active=i;});
+  if(active===lastActive)return;
+  lastActive=active;
   railLinks.forEach((link,i)=>{
     const on=i===active;
     link.classList.toggle('is-current',on);
@@ -137,6 +139,14 @@ function updateRail(){
     else link.removeAttribute('aria-current');
   });
 }
+let railRAF=0;
+function scheduleRail(){
+  if(railRAF)return;
+  railRAF=requestAnimationFrame(()=>{railRAF=0;updateRail();});
+}
+window.addEventListener('scroll',scheduleRail,{passive:true});
+window.addEventListener('resize',scheduleRail,{passive:true});
+scheduleRail();
 const strokeSvgs=[...document.querySelectorAll('.statement-doodle,.interlude-doodle,.chapter-line')];
 if(reduced||!('IntersectionObserver' in window)){
   strokeSvgs.forEach(svg=>svg.classList.add('is-drawn'));
@@ -163,42 +173,5 @@ if(sessionTrack){
     },{threshold:.25});
     sessionObserver.observe(sessionTrack);
   }
-}
-const heroArt=document.getElementById('hero-art');
-const canParallax=!reduced&&window.matchMedia('(min-width: 800px)').matches;
-let kineticRAF=0;
-function kineticFrame(){
-  kineticRAF=0;
-  updateRail();
-  if(!heroArt||!canParallax)return;
-  const y=Math.max(0,Math.min(window.scrollY,1200));
-  heroArt.style.setProperty('--hero-soy',(-y*.11).toFixed(1)+'px');
-  heroArt.style.setProperty('--hero-juventud',(-y*.065).toFixed(1)+'px');
-  heroArt.style.setProperty('--hero-jet',(-y*.025).toFixed(1)+'px');
-}
-function scheduleKinetic(){if(!kineticRAF)kineticRAF=requestAnimationFrame(kineticFrame);}
-window.addEventListener('scroll',scheduleKinetic,{passive:true});
-window.addEventListener('resize',scheduleKinetic,{passive:true});
-scheduleKinetic();
-/* Subtle tilt only for fine pointers: not a functional control. */
-if(!reduced&&window.matchMedia('(hover: hover) and (pointer: fine)').matches){
-  document.querySelectorAll('.chapter,.method-card').forEach(card=>{
-    let tiltRAF=0;
-    card.addEventListener('pointermove',event=>{
-      if(tiltRAF)return;
-      const rect=card.getBoundingClientRect();
-      const x=(event.clientX-rect.left)/rect.width-.5;
-      const y=(event.clientY-rect.top)/rect.height-.5;
-      tiltRAF=requestAnimationFrame(()=>{
-        card.style.setProperty('--tilt-x',(-y*5).toFixed(2)+'deg');
-        card.style.setProperty('--tilt-y',(x*5).toFixed(2)+'deg');
-        tiltRAF=0;
-      });
-    },{passive:true});
-    card.addEventListener('pointerleave',()=>{
-      card.style.setProperty('--tilt-x','0deg');
-      card.style.setProperty('--tilt-y','0deg');
-    },{passive:true});
-  });
 }
 })();
