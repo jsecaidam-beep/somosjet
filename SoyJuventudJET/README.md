@@ -1,14 +1,16 @@
-# Soy Juventud JET — micrositio editorial
+# SOY JUVENTUD JET — proceso de formación digital
 
 Ruta prevista: https://somosjet.me/SoyJuventudJET/
 
 ## Diseño
-Micrositio de lenguaje gráfico propio, inspirado en el ritmo editorial y los patrones cinéticos de las experiencias tipo Wrapped, sin copiar piezas de Spotify ni reutilizar la landing principal de JET.
+Micrositio de inscripción e información del proceso formativo **SOY JUVENTUD JET**. No es una landing de promoción institucional de JET. Se inspira en el ritmo editorial y los patrones cinéticos de las experiencias tipo Wrapped, sin copiar piezas de Spotify ni reutilizar la landing principal de JET.
 
 - **Colores oficiales del manual de identidad:** Azul Silicon Valley #3F8EFC, Amarillo Google #FFBC0A, Verde Placa Base #006B3F, Crepúsculo Violeta #3D348B y Rojo Rubí #EC0868.
 - **Tipografías del manual:** New Nord Wide Heavy (titulares) y Deuterium Variable (textos). Son fuentes con licencia. El CSS intenta cargarlas **localmente** si están instaladas; en los demás dispositivos usa las fuentes ya alojadas en el sitio como alternativa. Para mostrarlas exactamente en todos los dispositivos, publicar un proyecto web de Adobe Fonts autorizado por JET y agregar su kit CSS. No extraer ni subir las fuentes incrustadas en el PDF.
 - **Iconos y símbolos:** symbols.svg contiene todos los iconos vectoriales. Los patrones geométricos y garabatos son SVG/CSS, no emojis.
-- **Movimiento:** ticker, composición de portada, trazos animados, revelados al desplazarse, contadores y transiciones de formulario. Respeta prefers-reduced-motion.
+- **Texturas:** texture-grain.svg y texture-fibers.svg para grano de impresión, fibras de papel, ruido analógico y patrones halftone; todos locales y vectoriales.
+- **Movimiento:** motion.css añade entrada editorial, recortes tipográficos, órbitas, parallax al desplazarse, doble ticker, trazos SVG progresivos, índice de navegación activo, tarjetas con tilt sutil, revelado secuencial de seis sesiones, transiciones de formulario y colores dinámicos por paso. El código usa requestAnimationFrame y respeta prefers-reduced-motion.
+- **Narrativa:** portada SOY JUVENTUD JET → qué aprenderás → cómo funciona la formación → tres módulos y seis sesiones → inscripción.
 - **Responsive:** diseñado para móvil y escritorio. Sin dependencias JS externas.
 
 ## Programa formativo
