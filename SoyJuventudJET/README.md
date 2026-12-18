@@ -1,6 +1,7 @@
 # SOY JUVENTUD JET — proceso de formación digital
 
-Ruta prevista: https://somosjet.me/SoyJuventudJET/
+Ruta principal: https://somosjet.me/SoyJuventudJET/  
+Ruta alternativa en minúsculas: https://somosjet.me/soyjuventudjet/ (redirige a la principal, conserva parámetros y anclas).
 
 ## Diseño
 Micrositio de inscripción e información del proceso formativo **SOY JUVENTUD JET**. No es una landing de promoción institucional de JET. Se inspira en el ritmo editorial y los patrones cinéticos de las experiencias tipo Wrapped, sin copiar piezas de Spotify ni reutilizar la landing principal de JET.
@@ -16,7 +17,7 @@ Micrositio de inscripción e información del proceso formativo **SOY JUVENTUD J
 ## Programa formativo
 Fuente: programa formativo de JET.
 
-**3 módulos, 6 sesiones de formación de 60 minutos**. Modalidad principalmente virtual; primer encuentro presencial por confirmar. No anunciar “100% en línea” hasta definirlo:
+**3 módulos, 6 sesiones de formación de 60 minutos**. No se anuncia una modalidad específica hasta definirla; el material público se centra en el contenido y el número de sesiones:
 1. Ser joven en Guatemala: juventudes, realidades y gobernanza juvenil.
 2. Ciudadanía y participación: democracia e incidencia juvenil.
 3. Juventudes y procesos electorales: sistema electoral guatemalteco y participación informada.
