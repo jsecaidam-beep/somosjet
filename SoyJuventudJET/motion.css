@@ -87,7 +87,7 @@ body{background:var(--paper)}
 .js-enabled .method-card:nth-child(2)[data-reveal]{transition-delay:.11s}
 .js-enabled .method-card:nth-child(3)[data-reveal]{transition-delay:.22s}
 .program{background:var(--paper) var(--fibers) repeat 0 0/480px 480px}
-.program-heading h2{font-size:clamp(58px,7.5vw,118px)}
+.program-heading h2{font-size:clamp(52px,6.4vw,100px)}
 .chapter{background-image:var(--fibers);background-blend-mode:multiply;--tilt-x:0deg;--tilt-y:0deg}
 .js-enabled .chapter[data-reveal].is-visible{transform:perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:opacity .7s ease,transform .25s ease,box-shadow .3s ease}
 .js-enabled .chapter[data-reveal].is-visible:hover{box-shadow:14px 14px 0 var(--ink)}
@@ -164,7 +164,7 @@ body{background:var(--paper)}
  .method-card{min-height:330px}
  .method-card:last-child{grid-column:1/-1;min-height:270px}
  .method-card:last-child h3{max-width:360px}
- .program-heading h2{font-size:clamp(52px,9vw,85px)}
+ .program-heading h2{font-size:clamp(48px,8.3vw,76px)}
  .session-track-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .session-track-grid span:nth-child(4){border-left:0}
  .session-track-grid span:nth-child(n+4){border-top:2px solid var(--ink)}
@@ -175,14 +175,14 @@ body{background:var(--paper)}
 }
 @media(max-width:520px){
  .intro-curtain{padding:24px}
- .intro-curtain strong{font-size:clamp(52px,12vw,72px)}
+ .intro-curtain strong{font-size:clamp(31px,9vw,72px)}
  .intro-top,.intro-bottom{font-size:9px}
  .print-grain{opacity:.14;animation:none}
  .hero-art{min-height:410px;margin-top:22px}
  .hero-title{top:72px}
  .word-soy{font-size:clamp(77px,21vw,110px)}
- .word-juventud{font-size:clamp(42px,11.3vw,62px);transform:translate3d(0,var(--hero-juventud),0) rotate(1.2deg)}
- .word-jet{font-size:clamp(118px,32vw,158px);padding:4px 22px 20px 11px;transform:translate3d(6%,var(--hero-jet),0) rotate(-2.6deg);box-shadow:8px 9px 0 var(--yellow)}
+ .word-juventud{font-size:clamp(34px,10.4vw,62px);transform:translate3d(0,var(--hero-juventud),0) rotate(1.2deg)}
+ .word-jet{font-size:clamp(84px,27vw,145px);padding:4px 22px 20px 11px;transform:translate3d(6%,var(--hero-jet),0) rotate(-2.6deg);box-shadow:8px 9px 0 var(--yellow)}
  .hero-topline{top:9px;left:10%;font-size:8px}
  .hero-stamp{width:92px;height:92px;top:0;right:0}
  .hero-stamp span{font-size:50px}
@@ -194,14 +194,14 @@ body{background:var(--paper)}
  .hero-scribble{height:330px;top:28%}
  .hero-bottom{gap:18px}
  .hero-bottom p{font-size:14px}
- .statement-title{font-size:clamp(42px,11vw,58px)}
+ .statement-title{font-size:clamp(32px,9.2vw,54px)}
  .method-heading h2{font-size:clamp(40px,10.2vw,57px)}
  .method-heading p{font-size:14px}
  .method-grid{grid-template-columns:1fr;gap:18px}
  .method-card,.method-card:last-child{grid-column:auto;min-height:295px;padding:24px}
  .method-card h3{font-size:clamp(34px,8vw,44px)}
  .method-icon{top:70px;right:24px;width:120px;height:120px}
- .program-heading h2{font-size:clamp(43px,10vw,59px)}
+ .program-heading h2{font-size:clamp(39px,9vw,55px)}
  .session-track{margin-top:40px}
  .session-track-head{font-size:9px;padding:12px}
  .session-track-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -210,8 +210,8 @@ body{background:var(--paper)}
  .session-track-grid span:nth-child(even){border-left:2px solid var(--ink)}
  .session-track-grid span:nth-child(n+3){border-top:2px solid var(--ink)}
  .session-track-grid b{font-size:38px}
- .interlude h2{font-size:clamp(41px,9.6vw,58px)}
- .join-heading h2{font-size:clamp(40px,9vw,56px)}
+ .interlude h2{font-size:clamp(35px,9vw,56px)}
+ .join-heading h2{font-size:clamp(37px,8.5vw,56px)}
  .aside-middle strong{font-size:102px}
  .aside-middle span{font-size:clamp(20px,5.5vw,28px)}
 }
