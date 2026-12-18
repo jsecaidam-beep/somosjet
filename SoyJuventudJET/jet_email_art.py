@@ -110,6 +110,86 @@ def five_star(d,cx,cy,outer=130,inner=56,color=None,rotation=-math.pi/2):
         points.append((cx+r*math.cos(angle),cy+r*math.sin(angle)))
     d.polygon(points,fill=color or C["yellow"])
 
+
+def _curve(p0,p1,p2,p3,steps=20):
+    return [((1-t)**3*p0[0]+3*(1-t)**2*t*p1[0]+3*(1-t)*t*t*p2[0]+t**3*p3[0],
+             (1-t)**3*p0[1]+3*(1-t)**2*t*p1[1]+3*(1-t)*t*t*p2[1]+t**3*p3[1])
+            for t in (j/steps for j in range(steps+1))]
+
+def _marker_stroke(d, curves, width=11):
+    pts=[]
+    for curve in curves:
+        segment=_curve(*curve)
+        pts.extend(segment[1:] if pts and pts[-1]==segment[0] else segment)
+    d.line(pts,fill=C["hotpink"],width=width,joint="curve")
+    r=width/2
+    for x,y in (pts[0],pts[-1]):
+        d.ellipse((x-r,y-r,x+r,y+r),fill=C["hotpink"])
+
+def handwritten_yepe(im):
+    """Vector marker lettering: six truly identical lowercase i stems + dots.
+    No system font, emoji, or SVG support needed in Gmail. Diagonal layout
+    mirrors a hand-drawn Photoshop marker over a paper collage.
+    """
+    swash=Image.new("RGBA",im.size,(0,0,0,0))
+    sd=ImageDraw.Draw(swash)
+    for k in range(6):
+        y=365+k*14
+        sd.line([(58,y+22),(260,y-45),(530,y-30),(735,y-80)],
+                fill=(29,185,243,55),width=18,joint="curve")
+    im.paste(swash,(0,0),swash)
+
+    layer=Image.new("RGBA",(920,200),(0,0,0,0))
+    d=ImageDraw.Draw(layer)
+    # Spanish opening exclamation (distinct from the lowercase i's).
+    _marker_stroke(d,[((20,78),(19,103),(16,132),(14,165))])
+    d.ellipse((10,38,25,53),fill=C["hotpink"])
+    x=44
+    _marker_stroke(d,[((x+3,37),(x+23,68),(x+34,88),(x+48,100))])
+    _marker_stroke(d,[((x+88,24),(x+70,53),(x+57,80),(x+48,100)),
+                      ((x+48,100),(x+41,126),(x+35,149),(x+31,167))])
+    def e(x,k):
+        yoff=(k%3-1)*4
+        _marker_stroke(d,[
+            ((x+58,35+yoff),(x+33,22+yoff),(x+11,29+yoff),(x+7,66+yoff)),
+            ((x+7,66+yoff),(x-3,103+yoff),(x+30,93+yoff),(x+51,91+yoff)),
+            ((x+51,91+yoff),(x+31,88+yoff),(x+5,103+yoff),(x+7,137+yoff)),
+            ((x+7,137+yoff),(x+10,165+yoff),(x+35,157+yoff),(x+62,151+yoff))
+        ],width=10)
+    e(142,0)
+    x=215
+    _marker_stroke(d,[((x+15,166),(x+19,116),(x+24,73),(x+30,33))])
+    _marker_stroke(d,[((x+30,33),(x+92,16),(x+91,80),(x+29,93))])
+    for k,x in enumerate((305,375,445,515,585)):
+        e(x,k+1)
+    # Six lowercase i characters, each with an identical stem and separate dot.
+    for k in range(6):
+        x=665+k*30
+        _marker_stroke(d,[((x+10,91),(x+8,113),(x+9,133),(x+8,155))],width=10)
+        d.ellipse((x+2,54,x+18,70),fill=C["hotpink"])
+    x=854
+    _marker_stroke(d,[((x+12,36),(x+12,68),(x+9,97),(x+8,122))])
+    d.ellipse((x+1,149,x+17,165),fill=C["hotpink"])
+    layer=layer.rotate(11,resample=Image.Resampling.BICUBIC,expand=True)
+    im.paste(layer,(56,175),layer)
+
+def email_star(color):
+    im=Image.new("RGBA",(80,80),(0,0,0,0))
+    starburst(ImageDraw.Draw(im),40,40,8,33,color,8,10)
+    return im
+
+def email_arrow(color):
+    im=Image.new("RGBA",(80,80),(0,0,0,0))
+    d=ImageDraw.Draw(im)
+    d.line([(13,64),(63,15)],fill=color,width=10,joint="curve")
+    d.line([(30,15),(64,15),(64,49)],fill=color,width=10,joint="curve")
+    return im
+
+def save_email_icon(im,name):
+    path=OUT/name
+    im.save(path,optimize=True)
+    print(name,path.stat().st_size,"bytes")
+
 def hero():
     im=Image.new("RGB",(1200,760),C["sky"])
     d=ImageDraw.Draw(im)
@@ -120,10 +200,7 @@ def hero():
     d.ellipse((1160,33,1173,46),fill=C["violet"])
     starburst(d,1095,100,15,65,C["pink"],8,16)
     write(d,(64,50),"SOY JUVENTUD JET / INSCRIPCIONES",26,C["ink"])
-    # The celebratory word replaces the oversized 06, but stays within the left column.
-    # Deliberate two-line typesetting gives the exclamation room to breathe on mobile.
-    write(d,(55,183),"¡YEPEEEEE",104,C["pink"],shadow=(8,9,C["ink"]),max_width=490)
-    write(d,(60,291),"iiiiii!",142,C["pink"],shadow=(9,10,C["ink"]),max_width=330)
+    handwritten_yepe(im)
     d.line([(43,670),(138,634),(214,651),(294,623),(374,636)],fill=C["ink"],width=5,joint="curve")
     sticker(im,["¡YA ESTÁS","DENTRO!"],(420,366),100,-5,C["ink"],C["white"],28,730)
     d=ImageDraw.Draw(im)
@@ -201,3 +278,10 @@ if __name__=="__main__":
         ("email-module-03.png",module_three),("email-outro.png",outro),
     ]:
         save(fn(),name)
+    for name,im in [
+        ("email-icon-star-yellow.png",email_star(C["yellow"])),
+        ("email-icon-star-pink.png",email_star(C["pink"])),
+        ("email-icon-arrow-yellow.png",email_arrow(C["yellow"])),
+        ("email-icon-arrow-black.png",email_arrow(C["ink"])),
+    ]:
+        save_email_icon(im,name)
