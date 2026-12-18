@@ -1,0 +1,32 @@
+name: Build original JET email print artwork
+on:
+  push:
+    paths:
+      - SoyJuventudJET/jet_email_art.py
+      - .github/workflows/jet-email-art.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Render optimized, original email PNG artwork
+        run: |
+          python -m pip install --disable-pip-version-check pillow numpy
+          JET_ASSET_OUT=SoyJuventudJET/assets python SoyJuventudJET/jet_email_art.py
+          file SoyJuventudJET/assets/email-*.png
+      - name: Publish rendered images to the same site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SoyJuventudJET/assets/email-hero.png SoyJuventudJET/assets/email-divider.png
+          if ! git diff --cached --quiet; then
+            git commit -m "assets: render JET print-textured email artwork"
+            git push
+          fi
