@@ -39,7 +39,7 @@ function doPost(e) {
     const found = findRow_(sheet,id);
     if (found) {
       if (sheet.getRange(found,15).getValue() !== 'Enviado') sendConfirmation_(sheet,found);
-      return json_({protocol:SOY_JET.protocol,result:'success',requestId:id});
+      return json_({protocol:SOY_JET.protocol,result:'success',requestId:id,emailSent:sheet.getRange(found,15).getValue()==='Enviado'});
     }
     sheet.appendRow([new Date(),id,cell_(name),cell_(phone),cell_(email),
       cell_(department),cell_(municipality),age,
@@ -49,7 +49,7 @@ function doPost(e) {
     const row = findRow_(sheet,id);
     if (!row) throw Error('save');
     sendConfirmation_(sheet,row);
-    return json_({protocol:SOY_JET.protocol,result:'success',requestId:id});
+    return json_({protocol:SOY_JET.protocol,result:'success',requestId:id,emailSent:sheet.getRange(row,15).getValue()==='Enviado'});
   } catch (err) {
     const msg = err.message === 'invalid' ? 'Revisa los datos del formulario.' : 'No fue posible completar el registro. Intenta nuevamente.';
     if (/^[a-f0-9-]{36}$/i.test(id)) CacheService.getScriptCache().put('soyjet-error-'+id,msg,120);
@@ -70,7 +70,7 @@ function doGet(e) {
         const sheet = SpreadsheetApp.openById(SOY_JET.spreadsheetId).getSheetByName(SOY_JET.sheetName);
         const row = findRow_(sheet,id);
         const error = row ? null : CacheService.getScriptCache().get('soyjet-error-'+id);
-        result = {protocol:SOY_JET.protocol,result:row?'success':error?'error':'pending',requestId:id,message:error||''};
+        result = {protocol:SOY_JET.protocol,result:row?'success':error?'error':'pending',requestId:id,message:error||'',emailSent:row?sheet.getRange(row,15).getValue()==='Enviado':false};
       } catch (err) {
         result = {protocol:SOY_JET.protocol,result:'error',requestId:id,message:'No pudimos consultar el registro.'};
       }
@@ -87,9 +87,9 @@ function sendConfirmation_(sheet,row) {
   const email = String(sheet.getRange(row,5).getValue());
   const first = name.split(/\s+/)[0] || '¡Hola!';
   const subject = '¡Tu inscripción a Soy Juventud JET está confirmada! ✳';
-  const plain = '¡Hola, '+first+'!\n\nGracias por inscribirte en Soy Juventud JET. Confirmamos que recibimos tu inscripción para nuestro proceso de formación virtual.\n\nNos esperan 6 encuentros en línea de 60 minutos para conversar sobre juventudes en Guatemala, gobernanza y participación ciudadana.\n\nPronto recibirás más detalles, incluyendo fechas, horarios y enlaces de acceso.\n\nMientras tanto, sigue nuestras novedades en https://www.instagram.com/somosjet.gt/\n\n¡Tu voz cuenta!\nEquipo JET\nhttps://somosjet.me\n\nPara consultas, responde a este correo: javi@somosjet.me';
+  const plain = '¡Hola, '+first+'!\n\nGracias por inscribirte en Soy Juventud JET. Confirmamos que recibimos tu inscripción para nuestro proceso de formación.\n\nNos esperan 6 sesiones de formación de 60 minutos, organizadas en 3 módulos, para conversar sobre juventudes en Guatemala, gobernanza y participación ciudadana.\n\nPronto recibirás más detalles, incluyendo fechas, horarios y detalles para participar.\n\nMientras tanto, sigue nuestras novedades en https://www.instagram.com/somosjet.gt/\n\n¡Tu voz cuenta!\nEquipo JET\nhttps://somosjet.me\n\nPara consultas, responde a este correo: javi@somosjet.me';
   const safe = first.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const html = '<div style="background:#fff8ed;padding:28px 16px;font-family:Arial,sans-serif;color:#17162a"><div style="max-width:570px;margin:auto;background:#fff;border-radius:24px;overflow:hidden"><div style="background:#40388d;color:#fff;padding:32px"><div style="color:#ffc218;font-size:13px;font-weight:bold;letter-spacing:2px">JUVENTUDES EN EXPANSIÓN TERRITORIAL · JET</div><h1 style="font-size:42px;line-height:1.05;margin:24px 0 0">¡Tu voz<br><span style="color:#ffc218">cuenta!</span></h1></div><div style="padding:34px"><p style="font-size:20px;font-weight:bold">¡Hola, '+safe+'! ✳</p><p style="font-size:15px;line-height:1.7">Gracias por inscribirte en <b>Soy Juventud JET</b>. Tu inscripción ha sido recibida y confirmada.</p><div style="background:#ffe78c;border-radius:16px;padding:20px;margin:22px 0"><b>6 encuentros virtuales · 60 minutos cada uno</b><p style="font-size:14px;line-height:1.6;margin-bottom:0">Juventudes en Guatemala, gobernanza de juventudes y participación ciudadana.</p></div><p style="font-size:15px;line-height:1.7"><b>Pronto recibirás más detalles</b> sobre fechas, horarios y enlaces para conectarte.</p><p style="font-size:15px;line-height:1.7">Mientras tanto, <a href="https://www.instagram.com/somosjet.gt/" style="color:#f50064;font-weight:bold">síguenos en Instagram</a>.</p><p style="margin-top:32px;font-size:14px">¡Nos vemos pronto!<br><b>Equipo JET</b></p></div><div style="background:#17162a;color:#fff;padding:20px 34px;font-size:12px">somosjet.me · Responde a este correo para consultas.</div></div></div>';
+  const html = '<div style="background:#fff8ed;padding:28px 16px;font-family:Arial,sans-serif;color:#17162a"><div style="max-width:570px;margin:auto;background:#fff;border-radius:24px;overflow:hidden"><div style="background:#40388d;color:#fff;padding:32px"><div style="color:#ffc218;font-size:13px;font-weight:bold;letter-spacing:2px">JUVENTUDES EN EXPANSIÓN TERRITORIAL · JET</div><h1 style="font-size:42px;line-height:1.05;margin:24px 0 0">¡Tu voz<br><span style="color:#ffc218">cuenta!</span></h1></div><div style="padding:34px"><p style="font-size:20px;font-weight:bold">¡Hola, '+safe+'! ✳</p><p style="font-size:15px;line-height:1.7">Gracias por inscribirte en <b>Soy Juventud JET</b>. Tu inscripción ha sido recibida y confirmada.</p><div style="background:#ffe78c;border-radius:16px;padding:20px;margin:22px 0"><b>6 sesiones · 3 módulos · 60 minutos cada una</b><p style="font-size:14px;line-height:1.6;margin-bottom:0">Juventudes en Guatemala, gobernanza de juventudes y participación ciudadana.</p></div><p style="font-size:15px;line-height:1.7"><b>Pronto recibirás más detalles</b> sobre fechas, horarios y cómo participar.</p><p style="font-size:15px;line-height:1.7">Mientras tanto, <a href="https://www.instagram.com/somosjet.gt/" style="color:#f50064;font-weight:bold">síguenos en Instagram</a>.</p><p style="margin-top:32px;font-size:14px">¡Nos vemos pronto!<br><b>Equipo JET</b></p></div><div style="background:#17162a;color:#fff;padding:20px 34px;font-size:12px">somosjet.me · Responde a este correo para consultas.</div></div></div>';
   try {
     MailApp.sendEmail({to:email,subject:subject,body:plain,htmlBody:html,name:SOY_JET.senderName,replyTo:SOY_JET.replyTo});
     sheet.getRange(row,15,1,2).setValues([['Enviado',new Date()]]);
