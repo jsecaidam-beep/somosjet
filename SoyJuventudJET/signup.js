@@ -39,21 +39,27 @@ function jsonp(params,timeout=7500){
   const finish=(err,val)=>{if(done)return;done=true;cleanup();err?reject(err):resolve(val);};
   window[callback]=value=>finish(null,value);
   script.onerror=()=>finish(new Error('network'));
+  script.onload=()=>{if(!done)finish(new Error('unexpected-response'));};
   timer=setTimeout(()=>finish(new Error('timeout')),timeout);
   script.src=url.href;document.head.appendChild(script);
  });
 }
 async function checkAvailability(){
+ // Unlike action=ready, this actually tests whether Apps Script can READ the Sheet.
+ // A random UUID cannot match a participant registration.
  try {
-  const response = await jsonp({action:'ready'},10000);
-  if(response.protocol !== 'soyjet-v1' || response.result !== 'ready') throw new Error('unavailable');
-  availability.textContent = 'INSCRIPCIONES ABIERTAS';
-  submit.disabled = false;
-  label.textContent = 'Confirmar mi inscripción';
-  status.textContent = 'Al finalizar recibirás un correo de confirmación si Google permite enviarlo.';
- } catch (_) {
-  availability.textContent = 'INSCRIPCIONES PRÓXIMAMENTE';
-  status.textContent = 'No pudimos conectar con el registro. Intenta recargar la página más tarde.';
+  const probeId=crypto.randomUUID();
+  const response=await jsonp({action:'status',requestId:probeId},12000);
+  if(response.protocol!=='soyjet-v1' || response.requestId!==probeId || response.result!=='pending') throw new Error('sheet-unavailable');
+  availability.textContent='INSCRIPCIONES ABIERTAS';
+  submit.disabled=false;
+  label.textContent='Confirmar mi inscripción';
+  status.textContent='Al finalizar recibirás un correo de confirmación.';
+ } catch (err) {
+  availability.textContent='REGISTRO TEMPORALMENTE NO DISPONIBLE';
+  submit.disabled=true;
+  label.textContent='REGISTRO NO DISPONIBLE';
+  status.textContent='La conexión con el registro de Google no está funcionando. El equipo JET está revisando el acceso. No es un problema de tu dispositivo.';
  }
 }
 checkAvailability();
@@ -65,7 +71,7 @@ async function receipt(id){
   try{res=await jsonp({action:'status',requestId:id},Math.min(7500,Math.max(1000,deadline-Date.now())));}catch(_){count++;continue;}
   if(res.protocol!=='soyjet-v1'||res.requestId!==id)throw new Error('protocol');
   if(res.result==='success')return res;
-  if(res.result==='error')throw new Error('rejected');
+  if(res.result==='error')throw new Error('rejected:'+String(res.message||''));
   if(res.result!=='pending')throw new Error('protocol');
   message('Estamos verificando que tu inscripción se guardó correctamente…');
   count++;
@@ -92,7 +98,13 @@ form.addEventListener('submit',async event=>{
   form.hidden=true;success.hidden=false;success.focus({preventScroll:true});
   success.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
  }catch(err){
-  message(err.message==='pending'?'Aún no pudimos verificar tu registro. Comprueba tu conexión y vuelve a intentar sin cambiar los datos.':'No pudimos confirmar el registro. Revisa tu conexión e inténtalo otra vez.',true);
- }finally{busy=false;submit.disabled=false;label.textContent='Confirmar mi inscripción';}
+  if(err.message.startsWith('rejected:')){
+    message('Google rechazó el registro: '+(err.message.slice(9)||'Revisa los datos e inténtalo nuevamente.'),true);
+  }else if(err.message==='pending'){
+    message('No logramos verificar que el registro se guardara. Evita repetir el envío por ahora; el equipo JET debe revisar la conexión con Google.',true);
+  }else{
+    message('La aplicación de Google no respondió correctamente. No es necesario cambiar de dispositivo; el equipo JET está revisando la conexión.',true);
+  }
+ }finally{busy=false;submit.disabled=!validEndpoint;label.textContent='Confirmar mi inscripción';}
 });
 })();
