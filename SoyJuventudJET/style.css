@@ -136,7 +136,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .aside-top .icon{width:36px;height:36px;color:var(--ruby)}
 .aside-middle{position:relative;z-index:2}
 .aside-middle strong{display:block;font:900 clamp(115px,17vw,255px)/.75 var(--type);letter-spacing:-.11em;color:var(--ruby);text-shadow:8px 8px 0 var(--ink);transform:rotate(-8deg);margin-left:-10px}
-.aside-middle span{display:inline-block;font:900 clamp(32px,3.5vw,57px)/.98 var(--type);letter-spacing:-.055em;background:var(--ink);color:var(--paper);padding:13px 19px;transform:rotate(5deg);margin-top:45px}
+.aside-middle .aside-poster-copy{display:inline-block;font:900 clamp(32px,3.5vw,57px)/.98 var(--type);letter-spacing:-.055em;background:var(--ink);color:var(--paper);padding:13px 19px;transform:rotate(5deg);margin-top:45px}
 .aside-bottom{border-top:2px solid var(--ink);padding-top:18px}
 .form-panel{background:var(--paper);padding:40px clamp(25px,4.2vw,70px) 45px}
 .form-topline{display:flex;justify-content:space-between;gap:20px;font:900 10px var(--text);letter-spacing:.08em;border-bottom:2px solid var(--ink);padding-bottom:18px}
@@ -225,7 +225,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .chapter-spark{width:160px;height:160px}.chapter-target{width:185px;height:185px}.chapter-checker{width:200px;height:200px}
  .chapter-pointer{width:130px;height:130px}.chapter-star{width:130px;height:130px}
  .signup-editorial{grid-template-columns:300px minmax(0,1fr)}
- .signup-aside{padding:25px}.aside-middle strong{font-size:150px}.aside-middle span{font-size:34px}
+ .signup-aside{padding:25px}.aside-middle strong{font-size:150px}.aside-middle .aside-poster-copy{font-size:34px}
  .join-heading{gap:35px}
 }
 @media(max-width:800px){
@@ -261,7 +261,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .signup-aside{min-height:230px;border-right:0;border-bottom:3px solid var(--ink);padding:22px}
  .signup-aside:before{width:280px;height:280px;right:-50px;top:-80px}
  .aside-middle{display:flex;align-items:center;gap:35px}
- .aside-middle strong{font-size:130px;margin:0}.aside-middle span{font-size:27px;margin:0}
+ .aside-middle strong{font-size:130px;margin:0}.aside-middle .aside-poster-copy{font-size:27px;margin:0}
  .aside-bottom{display:none}
  .form-panel{padding:30px}
 }
@@ -310,7 +310,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .signup-aside{min-height:190px}
  .aside-top{font-size:9px}
  .aside-middle strong{font-size:92px}
- .aside-middle span{font-size:23px}
+ .aside-middle .aside-poster-copy{font-size:23px}
  .form-panel{padding:24px 18px}
  .form-topline{font-size:8px;line-height:1.4}
  .form-topline span:last-child{text-align:right}
