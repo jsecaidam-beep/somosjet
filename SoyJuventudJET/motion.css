@@ -120,7 +120,7 @@
 .signup-aside{background-color:var(--yellow);transition:background-color .3s ease}
 .signup-aside:before{animation:none}
 .aside-middle strong{font-size:clamp(140px,15vw,240px);transform:rotate(-8deg);text-shadow:8px 8px 0 var(--ink)}
-.aside-middle span{font-size:clamp(26px,3vw,47px)}
+.aside-middle .aside-poster-copy{font-size:clamp(26px,3vw,47px)}
 .signup-editorial[data-current-step="2"] .signup-aside{background-color:var(--blue)}
 .signup-editorial[data-current-step="3"] .signup-aside{background-color:var(--ruby)}
 .signup-editorial[data-current-step="3"] .aside-middle strong{color:var(--yellow)}
@@ -172,7 +172,7 @@
   .interlude h2{font-size:clamp(56px,8.6vw,89px)}
   .join-heading h2{font-size:clamp(52px,9vw,88px)}
   .aside-middle strong{font-size:145px}
-  .aside-middle span{font-size:30px}
+  .aside-middle .aside-poster-copy{font-size:30px}
 }
 @media(max-width:520px){
   .hero-art{min-height:400px;margin-top:22px}
@@ -213,10 +213,35 @@
   .interlude h2{font-size:clamp(35px,9vw,56px)}
   .join-heading h2{font-size:clamp(37px,8.5vw,56px)}
   .aside-middle strong{font-size:102px}
-  .aside-middle span{font-size:clamp(20px,5.5vw,28px)}
+  .aside-middle .aside-poster-copy{font-size:clamp(20px,5.5vw,28px)}
 }
 /* Respect motion preferences and keep the experience smooth on slower devices. */
 @media(prefers-reduced-motion:reduce){
   .hero-word,.ticker-track,.session-track.is-live .session-track-grid span,.day:has(input:checked){animation:none!important}
   .statement-doodle path,.interlude-doodle path,.chapter-line path{stroke-dashoffset:0;transition:none}
+}
+
+/* Editorial hand-lettering: a static marker annotation, not a second headline font. */
+.aside-middle{padding-bottom:48px}
+.aside-middle .aside-poster-copy{font-size:clamp(26px,2.85vw,46px);max-width:100%;line-height:1.02}
+.aside-middle .aside-handnote{
+  position:absolute;right:-8px;bottom:-22px;z-index:5;
+  display:block;width:max-content;max-width:75%;padding:0;margin:0;
+  background:none;color:var(--ruby);font:700 clamp(52px,6.2vw,82px)/.75 "Caveat",cursive;
+  letter-spacing:-.035em;white-space:nowrap;text-shadow:1px 0 currentColor;
+  transform:rotate(-10deg);pointer-events:none;
+}
+.aside-handnote svg{display:block;width:92%;height:24px;margin:-2px 0 0 10px;overflow:visible}
+@media(max-width:800px){
+  .signup-aside{min-height:340px}
+  .aside-middle{padding-bottom:45px}
+  .aside-middle .aside-poster-copy{font-size:clamp(25px,4vw,33px)}
+  .aside-middle .aside-handnote{font-size:clamp(49px,8vw,66px);right:2px;bottom:-24px}
+}
+@media(max-width:520px){
+  .signup-aside{min-height:315px}
+  .aside-middle{padding-bottom:44px;gap:14px}
+  .aside-middle .aside-poster-copy{font-size:clamp(18px,5.4vw,25px);padding:9px 11px}
+  .aside-middle .aside-handnote{font-size:clamp(44px,12vw,59px);bottom:-24px;right:0}
+  .aside-handnote svg{height:18px}
 }
