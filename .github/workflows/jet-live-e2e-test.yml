@@ -1,0 +1,61 @@
+name: JET live one-time registration and email test
+on:
+  push:
+    paths:
+      - .github/workflows/jet-live-e2e-test.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  registration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send a clearly marked synthetic test registration to JET's own email
+        shell: bash
+        run: |
+          set -euo pipefail
+          ENDPOINT=$(sed -n "s/^window.SOY_JET_ENDPOINT = '\\(.*\\)';/\\1/p" SoyJuventudJET/config.js)
+          EMAIL=$(python3 - <<'PY'
+          import re
+          s=open('SoyJuventudJET/google-apps-script.js').read()
+          print(re.search(r"replyTo: '([^']+)'",s).group(1))
+          PY
+          )
+          REQUEST_ID=$(python3 -c 'import uuid; print(uuid.uuid4())')
+          echo "Synthetic test request ID: $REQUEST_ID"
+          curl --max-time 40 -fsSL "$ENDPOINT" \
+            --data-urlencode "requestId=$REQUEST_ID" \
+            --data-urlencode "name=Prueba Técnica JET" \
+            --data-urlencode "phone=00000000" \
+            --data-urlencode "email=$EMAIL" \
+            --data-urlencode "department=Guatemala" \
+            --data-urlencode "municipality=Guatemala" \
+            --data-urlencode "age=18" \
+            --data-urlencode "days=Lunes|Miércoles|Viernes" \
+            --data-urlencode "time=17:00–18:00" \
+            --data-urlencode "consent=yes" \
+            -o /tmp/jet-live-post.txt
+          python3 - <<'PY'
+          import json
+          data=json.load(open('/tmp/jet-live-post.txt'))
+          print('Registration:',data.get('result'),'Email accepted:',data.get('emailSent'))
+          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='success',data.get('message')
+          assert data.get('emailSent') is True,'Email was not accepted by MailApp'
+          PY
+          curl --max-time 30 -fsSL -G "$ENDPOINT" \
+            --data-urlencode "action=status" \
+            --data-urlencode "requestId=$REQUEST_ID" \
+            --data-urlencode "callback=soyjet_probe" -o /tmp/jet-live-status.txt
+          python3 - <<'PY'
+          import json
+          s=open('/tmp/jet-live-status.txt').read()
+          assert s.startswith('soyjet_probe(') and s.endswith(');'),'Status not JSONP'
+          data=json.loads(s[len('soyjet_probe('):-2])
+          print('Saved row status:',data.get('result'),'Email accepted:',data.get('emailSent'))
+          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='success'
+          assert data.get('emailSent') is True
+          PY
