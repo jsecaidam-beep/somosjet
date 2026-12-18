@@ -217,6 +217,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @keyframes draw-line{to{stroke-dashoffset:0}}
 @keyframes float-stamp{0%,100%{transform:translateY(0) rotate(12deg)}50%{transform:translateY(-14px) rotate(8deg)}}
 @keyframes step-enter{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+
+/* SOY JUVENTUD JET / guía de las seis sesiones — editorial, accesible y ligera */
+.session-deepdive{margin-top:94px;padding-top:54px;border-top:3px solid var(--ink)}
+.session-deepdive-heading{display:grid;grid-template-columns:1.3fr .7fr;align-items:end;gap:42px;margin-bottom:32px}
+.session-deepdive-kicker{display:block;font:900 11px var(--text);letter-spacing:.14em;margin-bottom:21px}
+.session-deepdive-heading h3{font:900 clamp(45px,6.2vw,90px)/.95 var(--type);letter-spacing:-.075em;margin:0}
+.session-deepdive-heading h3 em{font-style:normal;color:var(--ruby)}
+.session-deepdive-heading p{font-size:16px;line-height:1.6;max-width:380px;margin:0 0 4px}
+.session-deepdive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.session-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:29px 31px 27px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.session-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.session-card-1{background:var(--yellow);color:var(--ink)}
+.session-card-2{background:var(--paper);color:var(--ink)}
+.session-card-3{background:var(--blue);color:var(--ink)}
+.session-card-4{background:var(--violet);color:var(--white)}
+.session-card-5{background:var(--ruby);color:var(--white)}
+.session-card-6{background:var(--green);color:var(--white)}
+.session-card-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;font:900 10px var(--text);letter-spacing:.08em}
+.session-card-meta strong{font-size:10px;white-space:nowrap;border:1px solid currentColor;padding:6px 8px}
+.session-card-number{display:flex;justify-content:space-between;align-items:start;margin:22px 0 11px;font:900 clamp(74px,8vw,112px)/.82 var(--type);letter-spacing:-.09em}
+.session-card-number span{font:900 44px/1 var(--type);transform:rotate(-18deg)}
+.session-card h4{font:900 clamp(28px,3vw,43px)/1.03 var(--type);letter-spacing:-.06em;margin:4px 0 17px}
+.session-card p{font-size:15px;line-height:1.6;max-width:490px;margin:0 0 24px}
+.session-topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.session-topics span{font:800 10px/1.3 var(--text);border:1px solid currentColor;border-radius:30px;padding:8px 10px}
+.session-deepdive-note{font-size:12px;line-height:1.5;margin:28px 0 0;opacity:.8}
+@media(max-width:800px){
+ .session-deepdive{margin-top:65px;padding-top:39px}
+ .session-deepdive-heading{grid-template-columns:1fr;gap:16px}
+ .session-deepdive-heading h3{font-size:clamp(43px,9vw,65px)}
+ .session-deepdive-grid{grid-template-columns:1fr}
+ .session-card{padding:24px 24px 26px}
+ .session-card-number{font-size:88px}
+ .session-card h4{font-size:clamp(29px,6vw,42px)}
+}
+@media(max-width:520px){
+ .session-deepdive{margin-top:55px}
+ .session-deepdive-heading p{font-size:14px}
+ .session-card-number{font-size:77px}
+ .session-card-number span{font-size:34px}
+ .session-card h4{font-size:clamp(28px,8vw,37px)}
+ .session-card p{font-size:13px}
+ .session-topics span{font-size:9px}
+}
+
 @media(max-width:1150px){
  .hero-stamp{right:1%;top:35px;width:140px;height:140px}.hero-stamp span{font-size:80px}
  .hero-mini-sticker{right:1%}.hero-bottom{grid-template-columns:1fr auto}.scroll-cue{display:none}
