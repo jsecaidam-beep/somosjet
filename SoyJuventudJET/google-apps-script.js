@@ -102,10 +102,11 @@ function sendConfirmation_(sheet,row) {
             <td align="right" style="font-size:32px;font-weight:900;line-height:1;color:#ffbc0a;">✳</td>
           </tr></table>
         </td></tr>
-        <tr><td style="padding:34px 28px 39px;background-color:#ffbc0a;color:#171717;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:22px;">CONFIRMACIÓN OFICIAL / 2027</div>
-          <div style="font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:52px;font-weight:900;line-height:.94;letter-spacing:-3px;">¡YA ESTÁS<br><span style="color:#ec0868;">DENTRO!</span></div>
-          <div style="margin-top:22px;display:inline-block;padding:9px 14px;background-color:#171717;color:#ffffff;font-size:12px;font-weight:900;letter-spacing:1px;transform:rotate(-2deg);">TU VOZ CUENTA ✳</div>
+        <tr><td style="background-color:#ffbc0a;">
+          <img src="https://somosjet.me/SoyJuventudJET/assets/email-hero.png" alt="¡YA ESTÁS DENTRO! Inscripción confirmada en SOY JUVENTUD JET." width="600" height="360" border="0" style="display:block;width:100%;max-width:600px;height:auto;border:0;color:#171717;font-size:22px;font-weight:900;line-height:1.4;">
+        </td></tr>
+        <tr><td style="background-color:#171717;color:#ffffff;padding:12px 28px;font-size:10px;font-weight:900;letter-spacing:1.5px;">
+          TU INSCRIPCIÓN ESTÁ CONFIRMADA &nbsp; / &nbsp; BIENVENIDA, BIENVENIDO ✳
         </td></tr>
         <tr><td style="padding:34px 28px 27px;background-color:#f7f6f1;">
           <div style="font-size:24px;font-weight:900;line-height:1.2;margin-bottom:15px;">¡Hola, ${safe}!</div>
@@ -120,6 +121,10 @@ function sendConfirmation_(sheet,row) {
             </tr>
           </table>
         </td></tr>
+        <tr><td style="background-color:#3d348b;">
+          <img src="https://somosjet.me/SoyJuventudJET/assets/email-divider.png" alt="" width="600" height="105" border="0" style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+        </td></tr>
+        <tr><td style="height:27px;background-color:#f7f6f1;font-size:1px;line-height:27px;">&nbsp;</td></tr>
         <tr><td style="padding:0 28px 12px;background-color:#f7f6f1;">
           <div style="font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:9px;">TU MAPA DE APRENDIZAJE / 01—06</div>
           <div style="font-family:Arial Black,Arial,sans-serif;font-size:31px;font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:12px;">¿QUÉ VAMOS A VER?</div>
@@ -148,7 +153,7 @@ function sendConfirmation_(sheet,row) {
         <tr><td style="padding:28px;background-color:#3d348b;color:#ffffff;">
           <div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#ffbc0a;margin-bottom:10px;">LO QUE SIGUE ↗</div>
           <div style="font-family:Arial Black,Arial,sans-serif;font-size:25px;font-weight:900;line-height:1.15;margin-bottom:13px;">ESTO APENAS<br>COMIENZA.</div>
-          <div style="font-size:14px;line-height:1.6;margin-bottom:23px;">Pronto te compartiremos las fechas, horarios y cómo participar en cada encuentro. Por ahora, descubre los temas con más detalle.</div>
+          <div style="font-size:14px;line-height:1.6;margin-bottom:23px;">Pronto te compartiremos las fechas, horarios y cómo participar en cada encuentro. Por ahora, descubre los temas con más detalle. ¡Esta es solo la primera página de nuestra historia!</div>
           <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#ffbc0a" style="background-color:#ffbc0a;"><a href="https://somosjet.me/SoyJuventudJET/#programa" style="display:inline-block;padding:16px 21px;color:#171717;font-size:12px;font-weight:900;letter-spacing:.5px;text-decoration:none;">CONOCE LAS 06 SESIONES &nbsp;↗</a></td></tr></table>
         </td></tr>
         <tr><td style="padding:27px 28px 22px;background-color:#171717;color:#ffffff;">
