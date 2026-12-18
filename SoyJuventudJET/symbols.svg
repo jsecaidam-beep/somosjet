@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow-up" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arrow-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arrow-left" viewBox="0 0 24 24"><path d="M21 12H4m7 7-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="asterisk" viewBox="0 0 100 100"><path d="M50 4v92M4 50h92M17 17l66 66M83 17 17 83" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="square"/></symbol>
+<symbol id="spark" viewBox="0 0 100 100"><path d="M50 0c3 32 16 46 50 50-34 4-47 18-50 50C47 68 34 54 0 50 34 46 47 32 50 0Z" fill="currentColor"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="circle" viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="12"/></symbol>
+<symbol id="plus" viewBox="0 0 100 100"><path d="M50 5v90M5 50h90" stroke="currentColor" stroke-width="15" stroke-linecap="square"/></symbol>
+<symbol id="cursor" viewBox="0 0 100 100"><path d="M13 7v79l21-24 19 29 15-9-19-28 32-9L13 7Z" fill="currentColor"/></symbol>
+<symbol id="headphones" viewBox="0 0 24 24"><path d="M4 13V11a8 8 0 0 1 16 0v2M4 13h3v7H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 1-2Zm16 0h-3v7h2a2 2 0 0 0 2-2v-3a2 2 0 0 0-1-2Z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="star" viewBox="0 0 100 100"><path d="m50 2 14 33 34 15-34 14-14 34-15-34L2 50l33-15Z" fill="currentColor"/></symbol>
+</svg>
