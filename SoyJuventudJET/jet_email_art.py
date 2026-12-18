@@ -145,9 +145,9 @@ def module_one():
     write(d,(305,45),"MÓDULO 01 / 03",29,C["ink"])
     write(d,(305,101),"SER JOVEN",91,C["ink"],max_width=700)
     write(d,(305,200),"EN GUATEMALA",91,C["ink"],max_width=760)
-    starburst(d,1040,151,24,116,C["pink"],9,29)
-    d.arc((895,17,1150,310),193,351,fill=C["violet"],width=10)
-    d.arc((936,35,1136,294),188,358,fill=C["violet"],width=7)
+    starburst(d,1080,151,24,95,C["pink"],9,27)
+    d.arc((941,17,1185,310),193,351,fill=C["violet"],width=10)
+    d.arc((971,35,1168,294),188,358,fill=C["violet"],width=7)
     d.line([(305,320),(932,320)],fill=C["ink"],width=3)
     return im
 
@@ -157,36 +157,37 @@ def module_two():
     write(d,(45,30),"02",174,C["ink"])
     write(d,(305,45),"MÓDULO 02 / 03",29,C["ink"])
     write(d,(305,105),"CIUDADANÍA",86,C["ink"],max_width=670)
-    write(d,(305,201),"Y PARTICIPACIÓN",86,C["ink"],max_width=700)
-    rings(d,1050,178,[158,119,79,40,9],C["ink"],14)
-    d.polygon([(980,235),(1150,278),(1074,304),(1053,360)],fill=C["ink"])
-    d.polygon([(965,224),(1136,265),(1057,290),(1039,347)],fill=C["pink"])
+    write(d,(305,201),"Y PARTICIPACIÓN",74,C["ink"],max_width=575)
+    rings(d,1080,178,[150,113,77,40,9],C["ink"],14)
+    d.polygon([(1010,235),(1180,278),(1104,304),(1083,360)],fill=C["ink"])
+    d.polygon([(995,224),(1166,265),(1087,290),(1069,347)],fill=C["pink"])
     d.line([(305,320),(910,320)],fill=C["ink"],width=3)
     return im
 
 def module_three():
     im=Image.new("RGB",(1200,385),"#f22c8d")
-    checker_disc(im,1070,183,183,38)
+    checker_disc(im,1110,183,170,38)
     d=ImageDraw.Draw(im)
     d.rectangle((0,0,1200,9),fill=C["ink"])
     write(d,(45,30),"03",174,C["white"])
     write(d,(305,45),"MÓDULO 03 / 03",29,C["white"])
-    write(d,(305,104),"JUVENTUDES Y",86,C["white"],max_width=675)
-    write(d,(305,197),"PROCESOS ELECTORALES",75,C["white"],max_width=710)
-    five_star(d,930,268,105,45,C["yellow"])
+    write(d,(305,104),"JUVENTUDES Y",80,C["white"],max_width=610)
+    write(d,(305,197),"PROCESOS ELECTORALES",67,C["white"],max_width=610)
+    five_star(d,1045,283,82,36,C["yellow"])
     d.line([(305,320),(900,320)],fill=C["white"],width=3)
     return im
 
 def outro():
     im=Image.new("RGB",(1200,490),C["green"])
-    checker_disc(im,1025,224,266,45)
+    checker_disc(im,1060,224,245,45)
     d=ImageDraw.Draw(im)
     d.rectangle((0,0,1200,8),fill=C["ink"])
     write(d,(62,51),"04 / APRENDER TAMBIÉN ES COMPARTIR",27,C["white"])
-    write(d,(60,151),"SEIS SESIONES.",103,C["white"],shadow=(9,10,C["ink"]),max_width=850)
-    write(d,(60,279),"TU VOZ.",124,C["yellow"],shadow=(9,10,C["ink"]),max_width=780)
     points=[(int(12+t*7.4),int(250+110*math.sin(t*.075))) for t in range(157)]
     d.line(points,fill=C["white"],width=9,joint="curve")
+    write(d,(60,151),"SEIS SESIONES.",96,C["white"],shadow=(9,10,C["ink"]),max_width=700)
+    write(d,(60,279),"TU VOZ.",124,C["yellow"],shadow=(9,10,C["ink"]),max_width=780)
+
     return im
 
 if __name__=="__main__":
