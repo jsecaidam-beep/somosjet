@@ -7,6 +7,7 @@ const submit = form.querySelector('button[type=submit]');
 const label = document.getElementById('submit-label');
 const status = document.getElementById('form-status');
 const success = document.getElementById('form-success');
+const successMessage = document.getElementById('success-message');
 const availability = document.getElementById('availability');
 const endpointValue = String(window.SOY_JET_ENDPOINT || '').trim();
 const endpoint = endpointValue ? new URL(endpointValue) : null;
@@ -47,7 +48,7 @@ async function receipt(id){
   let res;
   try{res=await jsonp({action:'status',requestId:id},Math.min(7500,Math.max(1000,deadline-Date.now())));}catch(_){count++;continue;}
   if(res.protocol!=='soyjet-v1'||res.requestId!==id)throw new Error('protocol');
-  if(res.result==='success')return;
+  if(res.result==='success')return res;
   if(res.result==='error')throw new Error('rejected');
   if(res.result!=='pending')throw new Error('protocol');
   message('Estamos verificando que tu inscripción se guardó correctamente…');
@@ -67,8 +68,11 @@ form.addEventListener('submit',async event=>{
  message('Guardando tu inscripción de forma segura…');
  try{
   // Apps Script cross-origin POST may be opaque; never treat its response as proof.
-  await fetch(endpoint.href,{method:'POST',body:payload,mode:'no-cors',redirect:'follow',referrerPolicy:'no-referrer'});
-  await receipt(id);
+  await fetch(endpoint.href,{method:'POST',body:new URLSearchParams(payload),mode:'no-cors',redirect:'follow',referrerPolicy:'no-referrer'});
+  const result = await receipt(id);
+  if(successMessage && result.emailSent === false){
+    successMessage.textContent = 'Tu inscripción quedó guardada. El correo automático todavía no pudo enviarse; el equipo JET puede revisar el estado y contactarte. Para consultas: javi@somosjet.me.';
+  }
   form.hidden=true;success.hidden=false;success.focus({preventScroll:true});
   success.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
  }catch(err){
