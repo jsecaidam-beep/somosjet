@@ -237,7 +237,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .session-card-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;font:900 10px var(--text);letter-spacing:.08em}
 .session-card-meta strong{font-size:10px;white-space:nowrap;border:1px solid currentColor;padding:6px 8px}
 .session-card-number{display:flex;justify-content:space-between;align-items:start;margin:22px 0 11px;font:900 clamp(74px,8vw,112px)/.82 var(--type);letter-spacing:-.09em}
-.session-card-number span{font:900 44px/1 var(--type);transform:rotate(-18deg)}
+/* Printed vector cutouts, not Unicode glyphs (which iOS can turn into emoji). */
+.session-card-number .session-card-mark{display:grid;place-items:center;flex:none;width:66px;height:66px;margin-top:2px;border:2px solid var(--ink);border-radius:12px;background:var(--ruby);color:var(--white);box-shadow:5px 5px 0 var(--ink);transform:rotate(-13deg);transition:transform .25s ease}
+.session-card-number .session-card-mark svg{display:block;width:40px;height:40px;overflow:visible}
+.session-card:hover .session-card-mark{transform:rotate(2deg) translateY(-3px)}
+.session-card-1 .session-card-mark{background:var(--ruby);color:var(--white)}
+.session-card-2 .session-card-mark{background:var(--violet);color:var(--yellow);transform:rotate(9deg)}
+.session-card-3 .session-card-mark{background:var(--yellow);color:var(--ink);transform:rotate(-8deg)}
+.session-card-4 .session-card-mark{background:var(--green);color:var(--white);transform:rotate(13deg)}
+.session-card-5 .session-card-mark{background:var(--yellow);color:var(--ink);transform:rotate(-10deg)}
+.session-card-6 .session-card-mark{background:var(--blue);color:var(--ink);transform:rotate(9deg)}
 .session-card h4{font:900 clamp(28px,3vw,43px)/1.03 var(--type);letter-spacing:-.06em;margin:4px 0 17px}
 .session-card p{font-size:15px;line-height:1.6;max-width:490px;margin:0 0 24px}
 .session-topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
@@ -256,7 +265,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .session-deepdive{margin-top:55px}
  .session-deepdive-heading p{font-size:14px}
  .session-card-number{font-size:77px}
- .session-card-number span{font-size:34px}
+ .session-card-number .session-card-mark{width:52px;height:52px;border-radius:10px;box-shadow:4px 4px 0 var(--ink)}
+ .session-card-number .session-card-mark svg{width:30px;height:30px}
  .session-card h4{font-size:clamp(28px,8vw,37px)}
  .session-card p{font-size:13px}
  .session-topics span{font-size:9px}
