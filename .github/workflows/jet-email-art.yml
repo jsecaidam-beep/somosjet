@@ -25,7 +25,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add SoyJuventudJET/assets/email-hero.png SoyJuventudJET/assets/email-divider.png
+          git add SoyJuventudJET/assets/email-*.png
           if ! git diff --cached --quiet; then
             git commit -m "assets: render JET print-textured email artwork"
             git push
