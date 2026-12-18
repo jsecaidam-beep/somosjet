@@ -69,3 +69,10 @@ Esquema de la hoja: A fecha, B UUID, C nombre, D teléfono, E correo, F departam
 4. Probar con un correo de prueba autorizado, verificar la fila y el mensaje recibido en Gmail móvil. Una edición en GitHub **no** modifica automáticamente el código desplegado de Apps Script.
 5. Las animaciones CSS no son fiables en Gmail. La versión de correo prioriza una composición editorial estática y ligera; el micrositio conserva las animaciones web.
 
+
+### Edición gráfica: collage analógico y textura impresa
+- La portada del correo ahora es una imagen PNG original con **papel granulado, tinta con imperfecciones, anillos concéntricos, damero, cinta adhesiva tipográfica y garabatos**, inspirada en el lenguaje de los fanzines/mixtapes de 2025 sin copiar activos de Spotify.
+- La banda separadora combina textura, rayas diagonales, trazos dibujados y elementos de la paleta oficial de JET.
+- Los dos PNG se generan automáticamente desde [jet_email_art.py](./jet_email_art.py) con el workflow [jet-email-art.yml](../.github/workflows/jet-email-art.yml) y se publican en [assets](./assets/). Pesan aproximadamente 130 KB y 45 KB, respectivamente.
+- El correo utiliza etiquetas `<img>` con URL pública absoluta, `alt` para el titular principal y HTML alternativo legible si el destinatario bloquea las imágenes.
+- La vista previa se encuentra en [vista-previa-correo.html](./vista-previa-correo.html). **No modifica automáticamente Apps Script**: para activar esta edición en correos reales, copiar el nuevo `google-apps-script.js` en el proyecto original y desplegar una nueva versión de la misma implementación.
