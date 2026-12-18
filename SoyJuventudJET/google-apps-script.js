@@ -22,10 +22,17 @@ function doPost(e) {
     const email = clean_(p.email, 254).toLowerCase();
     const department = clean_(p.department, 50), municipality = clean_(p.municipality, 150);
     const age = Number(p.age);
+    const selectedDays = String(p.days || '').split('|').map(d => d.trim());
+    const allowedDays = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+    const preferredTime = String(p.time || '').trim();
+    const allowedTimes = ['09:00–10:30','17:00–18:00','19:00–20:30'];
     if (p.website || !name || !/^[+0-9 ()-]{7,20}$/.test(phone) ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
         !SOY_JET.departments.includes(department) || !municipality ||
-        !Number.isInteger(age) || age < 13 || age > 99 || p.consent !== 'yes') throw Error('invalid');
+        !Number.isInteger(age) || age < 13 || age > 99 || p.consent !== 'yes' ||
+        selectedDays.length !== 3 || new Set(selectedDays).size !== 3 ||
+        !selectedDays.every(d => allowedDays.includes(d)) ||
+        !allowedTimes.includes(preferredTime)) throw Error('invalid');
     lock.waitLock(15000);
     const sheet = SpreadsheetApp.openById(SOY_JET.spreadsheetId).getSheetByName(SOY_JET.sheetName);
     if (!sheet) throw Error('sheet');
@@ -35,7 +42,9 @@ function doPost(e) {
       return json_({protocol:SOY_JET.protocol,result:'success',requestId:id});
     }
     sheet.appendRow([new Date(),id,cell_(name),cell_(phone),cell_(email),
-      cell_(department),cell_(municipality),age,'','','','','Sí','Inscrito','Pendiente','']);
+      cell_(department),cell_(municipality),age,
+      cell_(selectedDays[0]),cell_(selectedDays[1]),cell_(selectedDays[2]),cell_(preferredTime),
+      'Sí','Inscrito','Pendiente','']);
     SpreadsheetApp.flush();
     const row = findRow_(sheet,id);
     if (!row) throw Error('save');
