@@ -115,6 +115,7 @@ def hero():
     d=ImageDraw.Draw(im)
     d.rectangle((0,0,1200,12),fill=C["pink"])
     d.rectangle((0,747,1200,760),fill=C["ink"])
+    d.ellipse((585,22,1235,672),fill=C["yellow"])
     rings(d,910,347,[325,267,207,149,88,27],C["ink"],23)
     d.ellipse((1160,33,1173,46),fill=C["violet"])
     starburst(d,1095,100,15,65,C["pink"],8,16)
