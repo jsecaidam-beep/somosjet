@@ -57,3 +57,34 @@ jobs:
           if [ "$CANONICAL" = jsonp ] || [ "$WORKSPACE" = jsonp ]; then exit 0; fi
           echo "Neither endpoint returned the Apps Script JSONP API."
           exit 1
+
+      - name: Validate POST and status receipt (no personal data, no row created)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ENDPOINT=$(sed -n "s/^window.SOY_JET_ENDPOINT = '\\(.*\\)';/\\1/p" SoyJuventudJET/config.js)
+          REQUEST_ID=$(python3 -c 'import uuid; print(uuid.uuid4())')
+          curl --max-time 30 -fsSL "$ENDPOINT" --data-urlencode "requestId=$REQUEST_ID" --data-urlencode "website=health-check" -o /tmp/jet-post.txt
+          python3 - <<'PY'
+          import json
+          text=open('/tmp/jet-post.txt').read()
+          try: data=json.loads(text)
+          except ValueError:
+              print('POST did not return JSON. Body type:', 'html' if '<html' in text.lower() else 'other')
+              raise
+          print('POST result:',data.get('result'),'message:',data.get('message'))
+          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='error'
+          assert data.get('message')=='Revisa los datos del formulario.'
+          PY
+          curl --max-time 30 -fsSL -G "$ENDPOINT" --data-urlencode "action=status" --data-urlencode "requestId=$REQUEST_ID" --data-urlencode "callback=soyjet_probe" -o /tmp/jet-after.txt
+          python3 - <<'PY'
+          import json
+          text=open('/tmp/jet-after.txt').read()
+          if not (text.startswith('soyjet_probe(') and text.endswith(');')):
+              print('Receipt did not return JSONP')
+              raise SystemExit(1)
+          data=json.loads(text[len('soyjet_probe('):-2])
+          print('Receipt result:',data.get('result'),'message:',data.get('message'))
+          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='error'
+          assert data.get('message')=='Revisa los datos del formulario.'
+          PY
