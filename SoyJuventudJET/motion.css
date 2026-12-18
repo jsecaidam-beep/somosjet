@@ -17,7 +17,7 @@ body{background:var(--paper)}
 .rail-link.is-current span{width:12px;height:12px;background:currentColor}
 .hero{min-height:930px;background-color:var(--paper);background-image:var(--fibers);background-size:480px 480px}
 .hero-stage{padding-top:146px}
-.hero-art{min-height:650px;margin-top:10px;--hero-soy:0px;--hero-juventud:0px;--hero-jet:0px}
+.hero-art{min-height:720px;margin-top:10px;--hero-soy:0px;--hero-juventud:0px;--hero-jet:0px}
 .hero-title{top:48px}
 .hero-word{will-change:transform;animation:ink-reveal 1.05s cubic-bezier(.22,1,.36,1) both}
 .word-soy{animation-delay:.95s;transform:translate3d(2%,var(--hero-soy),0) rotate(-3deg)}
@@ -215,6 +215,20 @@ body{background:var(--paper)}
  .aside-middle strong{font-size:102px}
  .aside-middle span{font-size:clamp(20px,5.5vw,28px)}
 }
+/* Module strip reveals one learning topic after another. */
+.session-track.is-live .session-track-grid span{animation:session-pop .65s cubic-bezier(.2,.8,.2,1) both}
+.session-track.is-live .session-track-grid span:nth-child(2){animation-delay:.09s}
+.session-track.is-live .session-track-grid span:nth-child(3){animation-delay:.18s}
+.session-track.is-live .session-track-grid span:nth-child(4){animation-delay:.27s}
+.session-track.is-live .session-track-grid span:nth-child(5){animation-delay:.36s}
+.session-track.is-live .session-track-grid span:nth-child(6){animation-delay:.45s}
+.signup-aside{transition:background-color .55s ease}
+.signup-editorial[data-current-step="2"] .signup-aside{background-color:var(--blue)}
+.signup-editorial[data-current-step="3"] .signup-aside{background-color:var(--ruby)}
+.signup-editorial[data-current-step="3"] .aside-middle strong{color:var(--yellow)}
+.form-progress-line span{background-image:linear-gradient(100deg,var(--ruby) 0%,var(--violet) 50%,var(--ruby) 100%);background-size:200% 100%;animation:progress-shimmer 2.5s linear infinite}
+@keyframes session-pop{from{opacity:0;transform:translateY(25px) rotate(3deg)}to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes progress-shimmer{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){
  .intro-curtain{display:none!important}
  .print-grain{animation:none}
@@ -222,6 +236,6 @@ body{background:var(--paper)}
  .hero-orbit,.hero-halftone,.hero-spiral,.hero-stamp,.hero-mini-sticker,.statement-pattern,.statement-round,.chapter-spark,.chapter-pointer,.chapter-star,.chapter-target,.chapter-checker,.interlude-checker,.method-icon,.signup-aside:before{animation:none!important}
  .statement-doodle path,.interlude-doodle path,.chapter-line path{stroke-dashoffset:0;transition:none}
  .js-enabled .method-card[data-reveal].is-visible,.js-enabled .chapter[data-reveal].is-visible{transform:none!important;transition:none!important}
- .ticker-track{animation:none}
+ .ticker-track,.form-progress-line span,.session-track.is-live .session-track-grid span{animation:none}
  .rail-link small{transition:none}
 }
