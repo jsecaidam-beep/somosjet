@@ -44,6 +44,42 @@ function jsonp(params,timeout=7500){
   script.src=url.href;document.head.appendChild(script);
  });
 }
+/* Use a native POST form targeted at a hidden iframe. Apps Script's cross-origin
+ * redirect can cause fetch(no-cors) to reject even if the deployment is public.
+ * POST data stays in the request body (never in a URL). No iframe response is read.
+ */
+function postToAppsScript(data){
+ const frame=document.createElement('iframe');
+ frame.name='jet_post_'+crypto.randomUUID().replace(/-/g,'');
+ frame.tabIndex=-1;
+ frame.setAttribute('aria-hidden','true');
+ frame.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden;pointer-events:none';
+ const carrier=document.createElement('form');
+ carrier.method='POST';
+ carrier.action=endpoint.href;
+ carrier.target=frame.name;
+ carrier.acceptCharset='UTF-8';
+ carrier.enctype='application/x-www-form-urlencoded';
+ carrier.style.display='none';
+ for(const [key,value] of data.entries()){
+   const input=document.createElement('input');
+   input.type='hidden';
+   input.name=key;
+   input.value=String(value);
+   carrier.appendChild(input);
+ }
+ document.body.appendChild(frame);
+ document.body.appendChild(carrier);
+ try{
+   HTMLFormElement.prototype.submit.call(carrier);
+ }catch(err){
+   frame.remove();
+   throw new Error('post-transport-failed');
+ }finally{
+   carrier.remove();
+ }
+ return ()=>frame.remove();
+}
 async function checkAvailability(){
  // Read probe: test the real Sheet without accessing any participant data.
  // Write probe: intentionally invalid submission with NO personal data; the
@@ -53,20 +89,19 @@ async function checkAvailability(){
   const probeId=crypto.randomUUID();
   const response=await jsonp({action:'status',requestId:probeId},12000);
   if(response.protocol!=='soyjet-v1' || response.requestId!==probeId || response.result!=='pending') throw new Error('sheet-unavailable');
-  await fetch(endpoint.href,{
-    method:'POST',body:new URLSearchParams({requestId:probeId,website:'health-check'}),
-    mode:'no-cors',redirect:'follow',referrerPolicy:'no-referrer'
-  });
+  const releaseProbe=postToAppsScript(new URLSearchParams({requestId:probeId,website:'health-check'}));
   let confirmed=false;
-  for(let i=0;i<5;i++){
-    await wait(i===0?850:1300);
-    const result=await jsonp({action:'status',requestId:probeId},9000);
-    if(result.protocol!=='soyjet-v1'||result.requestId!==probeId)throw new Error('invalid-response');
-    if(result.result==='error' && result.message==='Revisa los datos del formulario.'){
-      confirmed=true;break;
+  try{
+    for(let i=0;i<6;i++){
+      await wait(i===0?1100:1400);
+      const result=await jsonp({action:'status',requestId:probeId},9000);
+      if(result.protocol!=='soyjet-v1'||result.requestId!==probeId)throw new Error('invalid-response');
+      if(result.result==='error' && result.message==='Revisa los datos del formulario.'){
+        confirmed=true;break;
+      }
+      if(result.result!=='pending')throw new Error('probe-rejected');
     }
-    if(result.result!=='pending')throw new Error('probe-rejected');
-  }
+  }finally{releaseProbe();}
   if(!confirmed)throw new Error('post-not-reaching-backend');
   availability.textContent='INSCRIPCIONES ABIERTAS';
   submit.disabled=false;
@@ -80,7 +115,11 @@ async function checkAvailability(){
   const code=reason==='post-not-reaching-backend'?'JET-P02':
     reason==='sheet-unavailable'?'JET-S01':
     reason==='unexpected-response'?'JET-A01':
-    reason==='timeout'?'JET-N01':'JET-N02';
+    reason==='timeout'?'JET-N01':
+    reason==='network'?'JET-N03':
+    reason==='invalid-response'?'JET-N04':
+    reason==='probe-rejected'?'JET-N05':
+    reason==='post-transport-failed'?'JET-P03':'JET-N02';
   status.textContent='No se pudo verificar la conexión con Google ('+code+'). JET está revisando el registro; no es un problema de tu dispositivo.';
  }
 }
@@ -112,8 +151,10 @@ form.addEventListener('submit',async event=>{
  message('Guardando tu inscripción de forma segura…');
  try{
   // Apps Script cross-origin POST may be opaque; never treat its response as proof.
-  await fetch(endpoint.href,{method:'POST',body:new URLSearchParams(payload),mode:'no-cors',redirect:'follow',referrerPolicy:'no-referrer'});
-  const result = await receipt(id);
+  const releasePost=postToAppsScript(payload);
+  let result;
+  try{result=await receipt(id);}
+  finally{releasePost();}
   if(successMessage && result.emailSent === false){
     successMessage.textContent = 'Tu inscripción quedó guardada. El correo automático todavía no pudo enviarse; el equipo JET puede revisar el estado y contactarte. Para consultas: javi@somosjet.me.';
   }
