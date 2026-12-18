@@ -94,6 +94,8 @@ function updateRecap(){
 function goToStep(next){
  if(next<1||next>3)return;
  current=next;
+ const signupShell=document.querySelector('.signup-editorial');
+ if(signupShell)signupShell.dataset.currentStep=String(next);
  steps.forEach(s=>{s.hidden=Number(s.dataset.step)!==next;});
  stepLabel.textContent='PASO '+String(next).padStart(2,'0')+' / 03';
  stepName.textContent=stepNames[next-1];
@@ -119,4 +121,84 @@ form.addEventListener('submit',event=>{
 },true);
 updateDays();
 goToStep(1);
+
+/* Motion system: SVG line drawings, scroll-linked typography and editorial rails.
+   Use transforms only, throttle scroll with rAF, respect reduced motion. */
+const railLinks=[...document.querySelectorAll('.rail-link')];
+const railSections=railLinks.map(link=>document.querySelector(link.getAttribute('href')));
+function updateRail(){
+  const cutoff=window.scrollY+window.innerHeight*.4;
+  let active=0;
+  railSections.forEach((section,i)=>{if(section&&section.offsetTop<=cutoff)active=i;});
+  railLinks.forEach((link,i)=>{
+    const on=i===active;
+    link.classList.toggle('is-current',on);
+    if(on)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+}
+const strokeSvgs=[...document.querySelectorAll('.statement-doodle,.interlude-doodle,.chapter-line')];
+if(reduced||!('IntersectionObserver' in window)){
+  strokeSvgs.forEach(svg=>svg.classList.add('is-drawn'));
+}else{
+  const strokeObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-drawn');
+        strokeObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:.16,rootMargin:'0px 0px -20px 0px'});
+  strokeSvgs.forEach(svg=>strokeObserver.observe(svg));
+}
+const sessionTrack=document.querySelector('.session-track');
+if(sessionTrack){
+  if(reduced||!('IntersectionObserver' in window))sessionTrack.classList.add('is-live');
+  else{
+    const sessionObserver=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){
+        sessionTrack.classList.add('is-live');
+        sessionObserver.disconnect();
+      }
+    },{threshold:.25});
+    sessionObserver.observe(sessionTrack);
+  }
+}
+const heroArt=document.getElementById('hero-art');
+const canParallax=!reduced&&window.matchMedia('(min-width: 800px)').matches;
+let kineticRAF=0;
+function kineticFrame(){
+  kineticRAF=0;
+  updateRail();
+  if(!heroArt||!canParallax)return;
+  const y=Math.max(0,Math.min(window.scrollY,1200));
+  heroArt.style.setProperty('--hero-soy',(-y*.11).toFixed(1)+'px');
+  heroArt.style.setProperty('--hero-juventud',(-y*.065).toFixed(1)+'px');
+  heroArt.style.setProperty('--hero-jet',(-y*.025).toFixed(1)+'px');
+}
+function scheduleKinetic(){if(!kineticRAF)kineticRAF=requestAnimationFrame(kineticFrame);}
+window.addEventListener('scroll',scheduleKinetic,{passive:true});
+window.addEventListener('resize',scheduleKinetic,{passive:true});
+scheduleKinetic();
+/* Subtle tilt only for fine pointers: not a functional control. */
+if(!reduced&&window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+  document.querySelectorAll('.chapter,.method-card').forEach(card=>{
+    let tiltRAF=0;
+    card.addEventListener('pointermove',event=>{
+      if(tiltRAF)return;
+      const rect=card.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      tiltRAF=requestAnimationFrame(()=>{
+        card.style.setProperty('--tilt-x',(-y*5).toFixed(2)+'deg');
+        card.style.setProperty('--tilt-y',(x*5).toFixed(2)+'deg');
+        tiltRAF=0;
+      });
+    },{passive:true});
+    card.addEventListener('pointerleave',()=>{
+      card.style.setProperty('--tilt-x','0deg');
+      card.style.setProperty('--tilt-y','0deg');
+    },{passive:true});
+  });
+}
 })();
