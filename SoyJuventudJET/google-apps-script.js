@@ -103,7 +103,7 @@ function sendConfirmation_(sheet,row) {
           </tr></table>
         </td></tr>
         <tr><td bgcolor="#70c4fa">
-          <img src="https://somosjet.me/SoyJuventudJET/assets/email-hero.png" alt="¡Ya estás dentro! Tu inscripción a Soy Juventud JET está confirmada." width="600" height="380" border="0" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-size:22px;line-height:1.5;font-weight:900;color:#171717;">
+          <img src="https://somosjet.me/SoyJuventudJET/assets/email-hero.png?v=yepe-1" alt="¡Ya estás dentro! Tu inscripción a Soy Juventud JET está confirmada." width="600" height="380" border="0" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-size:22px;line-height:1.5;font-weight:900;color:#171717;">
         </td></tr>
         <tr><td bgcolor="#3f8efc">
           <img src="https://somosjet.me/SoyJuventudJET/assets/email-divider.png" alt="06 sesiones · 03 módulos · 60 minutos por sesión" width="600" height="73" border="0" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-size:14px;line-height:1.4;color:#171717;">
