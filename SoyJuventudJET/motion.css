@@ -177,7 +177,7 @@ body{background:var(--paper)}
  .intro-curtain{padding:24px}
  .intro-curtain strong{font-size:clamp(52px,12vw,72px)}
  .intro-top,.intro-bottom{font-size:9px}
- .print-grain{opacity:.14}
+ .print-grain{opacity:.14;animation:none}
  .hero-art{min-height:410px;margin-top:22px}
  .hero-title{top:72px}
  .word-soy{font-size:clamp(77px,21vw,110px)}
