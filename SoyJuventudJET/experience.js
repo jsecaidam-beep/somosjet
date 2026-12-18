@@ -84,7 +84,7 @@ function validateDays(){
  return false;
 }
 function updateRecap(){
- const name=form.elements.name.value.trim().split(/\s+/)[0]||'Participante';
+ const name=form.querySelector('#fullName').value.trim().split(/\s+/)[0]||'Participante';
  const days=chosenDays().join(', ');
  recap.replaceChildren();
  const strong=document.createElement('strong');
