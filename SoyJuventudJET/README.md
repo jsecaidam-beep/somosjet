@@ -1,32 +1,53 @@
-# Soy Juventud JET — inscripción
+# Soy Juventud JET — micrositio editorial
 
-Landing pública: https://somosjet.me/SoyJuventudJET/
+Ruta prevista: https://somosjet.me/SoyJuventudJET/
 
-## Estado
-La landing está publicada en GitHub Pages, pero el formulario permanece **cerrado** hasta autorizar y desplegar el receptor. Esto evita recopilar datos personales sin guardado confirmado.
+## Diseño
+Micrositio de lenguaje gráfico propio, inspirado en el ritmo editorial y los patrones cinéticos de las experiencias tipo Wrapped, sin copiar piezas de Spotify ni reutilizar la landing principal de JET.
 
-La hoja privada de JET ya está preparada: https://docs.google.com/spreadsheets/d/1rtbHVNXQZMjxQ7YdnkGyT27WVuSG1ATDdIsmvHj5-f0/edit
+- **Colores oficiales del manual de identidad:** Azul Silicon Valley #3F8EFC, Amarillo Google #FFBC0A, Verde Placa Base #006B3F, Crepúsculo Violeta #3D348B y Rojo Rubí #EC0868.
+- **Tipografías del manual:** New Nord Wide Heavy (titulares) y Deuterium Variable (textos). Son fuentes con licencia. El CSS intenta cargarlas **localmente** si están instaladas; en los demás dispositivos usa las fuentes ya alojadas en el sitio como alternativa. Para mostrarlas exactamente en todos los dispositivos, publicar un proyecto web de Adobe Fonts autorizado por JET y agregar su kit CSS. No extraer ni subir las fuentes incrustadas en el PDF.
+- **Iconos y símbolos:** symbols.svg contiene todos los iconos vectoriales. Los patrones geométricos y garabatos son SVG/CSS, no emojis.
+- **Movimiento:** ticker, composición de portada, trazos animados, revelados al desplazarse, contadores y transiciones de formulario. Respeta prefers-reduced-motion.
+- **Responsive:** diseñado para móvil y escritorio. Sin dependencias JS externas.
 
-## Activación (una sola vez, cuenta javi@somosjet.me)
-1. En Google Apps Script (https://script.google.com), crear un proyecto independiente llamado `Soy Juventud JET | Inscripciones` con la cuenta de JET.
-2. Pegar el contenido completo de `google-apps-script.js` en `Code.gs` y guardar.
-3. En **Implementar → Nueva implementación → Aplicación web**, seleccionar **Ejecutar como: Yo (javi@somosjet.me)** y **Quién tiene acceso: Cualquier persona**. Autorizar acceso a Google Sheets y MailApp. El receptor escribe únicamente en la hoja del programa y responde a consultas públicas solo con un UUID aleatorio, nunca con nombres, correos ni datos de participantes.
-4. Copiar la URL `https://script.google.com/macros/s/.../exec` y colocarla como valor de `window.SOY_JET_ENDPOINT` en `config.js`. Publicar el cambio en la rama `main`.
-5. Probar con una inscripción de prueba consentida. Verificar que aparece una sola fila, que la columna O dice `Enviado`, que la columna P tiene fecha y que el mensaje llegó al buzón de prueba. Retirar el registro de prueba después.
-6. Revisar la identidad del remitente. Apps Script MailApp envía desde la cuenta que autorizó el script (no permite forzar una dirección distinta); el nombre visible será `Soy Juventud JET` y `replyTo` será `javi@somosjet.me`. Usar esa misma cuenta para que el remitente coincida.
-7. El primer envío de prueba debe comprobar que no cae en spam. Vigilar cuotas diarias de MailApp.
+## Programa formativo
+Fuente: programa formativo de JET.
 
-## Esquema de la hoja
-A Fecha, B UUID, C Nombre, D Teléfono, E Correo, F Departamento, G Municipio, H Edad, I-K días (reservados), L horario (reservado), M Consentimiento, N Estado, O Correo de confirmación, P Fecha de envío.
+**3 módulos, 6 encuentros virtuales de 60 minutos**:
+1. Ser joven en Guatemala: juventudes, realidades y gobernanza juvenil.
+2. Ciudadanía y participación: democracia e incidencia juvenil.
+3. Juventudes y procesos electorales: sistema electoral guatemalteco y participación informada.
 
-Los campos I-L se mantienen vacíos: aún no se han definido fechas ni horarios. La hoja usa zona horaria America/Guatemala.
+Enfoque plural y no partidista. No publicar fechas no confirmadas.
 
-## Seguridad
-- La inscripción no se confirma por una respuesta opaca del navegador, sino por una consulta de comprobante con UUID.
-- El UUID evita duplicados de un mismo intento. Si MailApp falla, la fila queda guardada y la columna O dice `Error`; un reintento del mismo intento puede enviar el correo.
-- No publicar la hoja ni sus registros. No agregar credenciales ni tokens al repositorio.
-- El formulario está inhabilitado hasta que se configure el receptor real.
-- El correo no anuncia fechas inventadas: informa que se enviarán próximamente.
+## Formulario
+Tiene tres pasos:
+1. Nombre, teléfono, correo, edad, departamento y municipio.
+2. Exactamente tres días de disponibilidad.
+3. Una franja horaria preferida, consentimiento y confirmación.
 
-## Verificaciones
-Abrir la landing en escritorio y móvil; comprobar que el formulario permanece cerrado mientras `SOY_JET_ENDPOINT` esté vacío. Tras activarlo, probar registro válido, correo, fallo de conexión, reintento y duplicados.
+Los horarios son franjas de disponibilidad, no la duración de cada sesión. Cada sesión durará 60 minutos.
+
+## Estado y activación
+**La landing está subida al repositorio; el envío de inscripciones está desactivado** hasta autorizar y desplegar el receptor de Google Apps Script. No afirmar que la web y el backend están listos sin probarlos.
+
+Hoja privada: https://docs.google.com/spreadsheets/d/1rtbHVNXQZMjxQ7YdnkGyT27WVuSG1ATDdIsmvHj5-f0/edit
+
+Para activarlo:
+1. Desde la cuenta autorizada de JET, crear un proyecto en https://script.google.com llamado Soy Juventud JET | Inscripciones.
+2. Copiar el código completo de google-apps-script.js en Code.gs.
+3. Implementar como **Aplicación web**, ejecutar como la cuenta propietaria y permitir el acceso al receptor. Autorizar los permisos de Sheets y MailApp.
+4. Copiar la URL /exec a window.SOY_JET_ENDPOINT en config.js.
+5. Probar con datos consentidos y verificar la fila en la hoja, los días en I-K, el horario en L, el estado en O y la fecha en P; comprobar que el correo se recibió.
+6. Retirar el registro de prueba, comprobar en móvil y no publicar la hoja.
+
+Esquema de la hoja: A fecha, B UUID, C nombre, D teléfono, E correo, F departamento, G municipio, H edad, I-K tres días, L horario, M consentimiento, N estado, O correo de confirmación, P fecha de envío.
+
+## Privacidad y fiabilidad
+- La hoja contiene datos personales y debe permanecer privada.
+- El navegador no da por guardado el registro por el POST opaco: confirma mediante un UUID de solicitud.
+- Reintentar el mismo formulario no duplica la inscripción.
+- El correo no inventa fechas ni enlaces de reunión.
+- Si el envío de correo falla, la fila queda registrada con estado Error en la columna O.
+- Probar accesibilidad por teclado, lector de pantalla y zoom 200% antes de abrir inscripciones.
