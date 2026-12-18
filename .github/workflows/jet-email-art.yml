@@ -28,5 +28,14 @@ jobs:
           git add SoyJuventudJET/assets/email-*.png
           if ! git diff --cached --quiet; then
             git commit -m "assets: render JET print-textured email artwork"
-            git push
+            # Keep newly rendered assets while preserving concurrent edits to source/preview.
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              sleep 2
+            done
+            echo "Could not publish rendered assets after 3 attempts" >&2
+            exit 1
           fi
