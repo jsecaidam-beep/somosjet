@@ -70,9 +70,10 @@ Esquema de la hoja: A fecha, B UUID, C nombre, D teléfono, E correo, F departam
 5. Las animaciones CSS no son fiables en Gmail. La versión de correo prioriza una composición editorial estática y ligera; el micrositio conserva las animaciones web.
 
 
-### Edición gráfica: collage analógico y textura impresa
-- La portada del correo ahora es una imagen PNG original con **papel granulado, tinta con imperfecciones, anillos concéntricos, damero, cinta adhesiva tipográfica y garabatos**, inspirada en el lenguaje de los fanzines/mixtapes de 2025 sin copiar activos de Spotify.
-- La banda separadora combina textura, rayas diagonales, trazos dibujados y elementos de la paleta oficial de JET.
-- Los dos PNG se generan automáticamente desde [jet_email_art.py](./jet_email_art.py) con el workflow [jet-email-art.yml](../.github/workflows/jet-email-art.yml) y se publican en [assets](./assets/). Pesan aproximadamente 130 KB y 45 KB, respectivamente.
-- El correo utiliza etiquetas `<img>` con URL pública absoluta, `alt` para el titular principal y HTML alternativo legible si el destinatario bloquea las imágenes.
-- La vista previa se encuentra en [vista-previa-correo.html](./vista-previa-correo.html). **No modifica automáticamente Apps Script**: para activar esta edición en correos reales, copiar el nuevo `google-apps-script.js` en el proyecto original y desplegar una nueva versión de la misma implementación.
+### Edición gráfica: collage editorial SOY JUVENTUD JET
+- Seis recursos PNG originales, optimizados para correo (en conjunto, unos 478 KB), con grano de papel, anillos concéntricos, estrella rosa, damero, cursor, garabatos y grandes titulares: `email-hero.png`, `email-divider.png`, `email-module-01.png`, `email-module-02.png`, `email-module-03.png` y `email-outro.png`.
+- Cada módulo tiene una tarjeta visual diferente: amarillo para **Ser joven en Guatemala**, azul para **Ciudadanía y participación**, rosa para **Juventudes y procesos electorales**. Los detalles de las seis sesiones siguen siendo texto HTML accesible, no texto diminuto incrustado en las imágenes.
+- Las imágenes se generan con [jet_email_art.py](./jet_email_art.py) y el workflow [jet-email-art.yml](../.github/workflows/jet-email-art.yml). No se usan texturas de terceros ni se cargan animaciones pesadas.
+- Vista previa: [vista-previa-correo.html](./vista-previa-correo.html), sin envío real.
+- **Importante:** los cambios del repositorio no actualizan por sí solos el Apps Script desplegado. Para activar este correo en las inscripciones reales, sustituir el contenido del archivo de Apps Script por el de [google-apps-script.js](./google-apps-script.js) y publicar una versión nueva de la misma implementación web, sin cambiar el Sheet ni el ID de despliegue.
+- Las seis imágenes se sirven desde `https://somosjet.me/SoyJuventudJET/assets/`. Si el cliente de correo bloquea imágenes, los títulos y datos principales se mantienen en texto alternativo y en el cuerpo HTML/plano.
