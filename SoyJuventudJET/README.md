@@ -58,7 +58,7 @@ Esquema de la hoja: A fecha, B UUID, C nombre, D teléfono, E correo, F departam
 
 ## Actualización visual del 17 de diciembre de 2026
 - **Programa detallado:** seis fichas editoriales, una por encuentro, con contenidos, preguntas guía y tres temas concretos. No se anuncian fechas aún no confirmadas.
-- **Redes oficiales:** enlaces a [Instagram @somosjet.gt](https://www.instagram.com/somosjet.gt/), [Facebook @somosjet.gt](https://www.facebook.com/somosjet.gt/) y [somosjet.me](https://somosjet.me/) en el pie del micrositio.
+- **Redes oficiales:** enlaces a [Instagram @somosjet.gt](https://www.instagram.com/somosjet.gt/), [Facebook Somosjet](https://www.facebook.com/Somosjet) y [somosjet.me](https://somosjet.me/) en el pie del micrositio.
 - **Nuevo correo de confirmación:** rediseño en [google-apps-script.js](./google-apps-script.js) con una portada editorial amarilla y violeta, cifras 06 / 03 / 60, resúmenes de las seis sesiones y enlaces a redes y web. Usa HTML con tablas y estilos inline para mayor compatibilidad con Gmail móvil.
 - **Vista previa del correo:** [vista-previa-correo.html](./vista-previa-correo.html) usa un nombre ficticio y no envía correos.
 
