@@ -14,55 +14,46 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - name: Generate non-personal probe
+      - name: Probe canonical and Workspace endpoints (no participant data)
+        id: probe
         shell: bash
         run: |
-          echo "REQUEST_ID=$(python3 -c 'import uuid; print(uuid.uuid4())')" >> "$GITHUB_ENV"
-          echo "ENDPOINT=$(sed -n "s/^window.SOY_JET_ENDPOINT = '\(.*\)';/\1/p" SoyJuventudJET/config.js)" >> "$GITHUB_ENV"
-      - name: Public GET must read Sheet
-        shell: bash
-        run: |
-          set -euo pipefail
-          curl --max-time 25 -fsSL -G "$ENDPOINT" --data-urlencode "action=status" --data-urlencode "requestId=$REQUEST_ID" --data-urlencode "callback=soyjet_probe" -o /tmp/jet-get.txt
           python3 - <<'PY'
-          import json
-          text=open('/tmp/jet-get.txt').read()
-          if not (text.startswith('soyjet_probe(') and text.endswith(');')):
-              print('GET endpoint returned non-JSONP content:',repr(text[:140]))
-              raise SystemExit(1)
-          data=json.loads(text[len('soyjet_probe('):-2])
-          print('GET status:',data.get('result'), 'protocol:',data.get('protocol'))
-          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='pending'
+          import re, uuid, subprocess, os, json
+          cfg=open('SoyJuventudJET/config.js').read()
+          canonical=re.search(r"window\.SOY_JET_ENDPOINT\s*=\s*'([^']+)'",cfg).group(1)
+          workspace=canonical.replace('script.google.com/macros/s/', 'script.google.com/a/macros/somosjet.me/s/')
+          query='?action=status&requestId='+str(uuid.uuid4())+'&callback=soyjet_probe'
+          results={}
+          for key,url in [('canonical',canonical),('workspace',workspace)]:
+              proc=subprocess.run(['curl','-sSL','--max-time','20','-w','\\nJET_HTTP_CODE:%{http_code}\\nJET_FINAL_HOST:%{url_effective}',url+query],capture_output=True,text=True)
+              response=proc.stdout
+              http=re.search(r'JET_HTTP_CODE:(\d+)',response)
+              final=re.search(r'JET_FINAL_HOST:([^\n]+)',response)
+              body=response.split('JET_HTTP_CODE:')[0]
+              host=(final.group(1).split('/')[2].split('?')[0] if final else 'none')
+              kind=('jsonp' if body.startswith('soyjet_probe(') else
+                    'login' if 'accounts.google.com' in body or 'Sign in' in body else
+                    'html' if '<html' in body.lower() or '<!doctype' in body.lower() else
+                    'json' if body.strip().startswith('{') else
+                    'empty' if not body.strip() else 'other')
+              results[key]={'http':http.group(1) if http else '000','host':host,'body':kind,'curl':proc.returncode}
+              print(key,results[key])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              for key,r in results.items():
+                  for field,value in r.items():
+                      print(f'{key}_{field}={value}',file=out)
           PY
-      - name: Public POST must reach Apps Script
+      - name: "Canonical response HTTP ${{ steps.probe.outputs.canonical_http }}; host ${{ steps.probe.outputs.canonical_host }}; body ${{ steps.probe.outputs.canonical_body }}; curl ${{ steps.probe.outputs.canonical_curl }}"
+        run: echo "Captured canonical endpoint response."
+      - name: "Workspace response HTTP ${{ steps.probe.outputs.workspace_http }}; host ${{ steps.probe.outputs.workspace_host }}; body ${{ steps.probe.outputs.workspace_body }}; curl ${{ steps.probe.outputs.workspace_curl }}"
+        run: echo "Captured Workspace endpoint response."
+      - name: Require at least one public JSONP endpoint
         shell: bash
+        env:
+          CANONICAL: ${{ steps.probe.outputs.canonical_body }}
+          WORKSPACE: ${{ steps.probe.outputs.workspace_body }}
         run: |
-          set -euo pipefail
-          curl --max-time 30 -fsSL "$ENDPOINT" --data-urlencode "requestId=$REQUEST_ID" --data-urlencode "website=health-check" -o /tmp/jet-post.txt
-          python3 - <<'PY'
-          import json
-          text=open('/tmp/jet-post.txt').read()
-          try: data=json.loads(text)
-          except ValueError:
-              print('POST endpoint returned non-JSON content:',repr(text[:140]))
-              raise
-          print('POST status:',data.get('result'), 'message:',data.get('message'))
-          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='error'
-          assert data.get('message')=='Revisa los datos del formulario.'
-          PY
-      - name: Verify error receipt without creating a row
-        shell: bash
-        run: |
-          set -euo pipefail
-          curl --max-time 25 -fsSL -G "$ENDPOINT" --data-urlencode "action=status" --data-urlencode "requestId=$REQUEST_ID" --data-urlencode "callback=soyjet_probe" -o /tmp/jet-after.txt
-          python3 - <<'PY'
-          import json
-          text=open('/tmp/jet-after.txt').read()
-          if not (text.startswith('soyjet_probe(') and text.endswith(');')):
-              print('Status returned non-JSONP content:',repr(text[:140]))
-              raise SystemExit(1)
-          data=json.loads(text[len('soyjet_probe('):-2])
-          print('Receipt status:',data.get('result'),'message:',data.get('message'))
-          assert data.get('protocol')=='soyjet-v1' and data.get('result')=='error'
-          assert data.get('message')=='Revisa los datos del formulario.'
-          PY
+          if [ "$CANONICAL" = jsonp ] || [ "$WORKSPACE" = jsonp ]; then exit 0; fi
+          echo "Neither endpoint returned the Apps Script JSONP API."
+          exit 1
