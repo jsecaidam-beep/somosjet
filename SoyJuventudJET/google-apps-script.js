@@ -87,9 +87,80 @@ function sendConfirmation_(sheet,row) {
   const email = String(sheet.getRange(row,5).getValue());
   const first = name.split(/\s+/)[0] || '¡Hola!';
   const subject = '¡Tu inscripción a Soy Juventud JET está confirmada! ✳';
-  const plain = '¡Hola, '+first+'!\n\nGracias por inscribirte en Soy Juventud JET. Confirmamos que recibimos tu inscripción para nuestro proceso de formación.\n\nNos esperan 6 sesiones de formación de 60 minutos, organizadas en 3 módulos, para conversar sobre juventudes en Guatemala, gobernanza y participación ciudadana.\n\nPronto recibirás más detalles, incluyendo fechas, horarios y detalles para participar.\n\nMientras tanto, sigue nuestras novedades en https://www.instagram.com/somosjet.gt/\n\n¡Tu voz cuenta!\nEquipo JET\nhttps://somosjet.me\n\nPara consultas, responde a este correo: javi@somosjet.me';
+  const plain = '¡Hola, '+first+'!\n\n¡Ya estás dentro de SOY JUVENTUD JET!\nTu inscripción al proceso de formación fue recibida y confirmada.\n\nEL RECORRIDO: 06 sesiones · 03 módulos · 60 minutos por sesión.\n\nMÓDULO 01 · SER JOVEN EN GUATEMALA\n01. Juventudes en Guatemala: realidades, desafíos y oportunidades.\n02. Gobernanza y liderazgo juvenil: derechos, organización y decisiones locales.\n\nMÓDULO 02 · CIUDADANÍA Y PARTICIPACIÓN\n03. Democracia y ciudadanía: participación más allá de las elecciones.\n04. Incidencia juvenil: propuestas y espacios de decisión pública.\n\nMÓDULO 03 · JUVENTUDES Y PROCESOS ELECTORALES\n05. Sistema electoral guatemalteco: instituciones y etapas del proceso.\n06. Información y pensamiento crítico: verificación y diálogo plural.\n\nPronto compartiremos las fechas, los horarios y los detalles de participación.\nConoce el programa: https://somosjet.me/SoyJuventudJET/#programa\n\nSIGAMOS EN CONTACTO\nInstagram: https://www.instagram.com/somosjet.gt/\nFacebook: https://www.facebook.com/somosjet.gt/\nSitio web: https://somosjet.me/\n\n¿Tienes preguntas? Responde a este correo: javi@somosjet.me\n\n¡Nos vemos pronto!\nEquipo JET';
   const safe = first.replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const html = '<div style="background:#fff8ed;padding:28px 16px;font-family:Arial,sans-serif;color:#17162a"><div style="max-width:570px;margin:auto;background:#fff;border-radius:24px;overflow:hidden"><div style="background:#40388d;color:#fff;padding:32px"><div style="color:#ffc218;font-size:13px;font-weight:bold;letter-spacing:2px">JUVENTUDES EN EXPANSIÓN TERRITORIAL · JET</div><h1 style="font-size:42px;line-height:1.05;margin:24px 0 0">¡Tu voz<br><span style="color:#ffc218">cuenta!</span></h1></div><div style="padding:34px"><p style="font-size:20px;font-weight:bold">¡Hola, '+safe+'! ✳</p><p style="font-size:15px;line-height:1.7">Gracias por inscribirte en <b>Soy Juventud JET</b>. Tu inscripción ha sido recibida y confirmada.</p><div style="background:#ffe78c;border-radius:16px;padding:20px;margin:22px 0"><b>6 sesiones · 3 módulos · 60 minutos cada una</b><p style="font-size:14px;line-height:1.6;margin-bottom:0">Juventudes en Guatemala, gobernanza de juventudes y participación ciudadana.</p></div><p style="font-size:15px;line-height:1.7"><b>Pronto recibirás más detalles</b> sobre fechas, horarios y cómo participar.</p><p style="font-size:15px;line-height:1.7">Mientras tanto, <a href="https://www.instagram.com/somosjet.gt/" style="color:#f50064;font-weight:bold">síguenos en Instagram</a>.</p><p style="margin-top:32px;font-size:14px">¡Nos vemos pronto!<br><b>Equipo JET</b></p></div><div style="background:#17162a;color:#fff;padding:20px 34px;font-size:12px">somosjet.me · Responde a este correo para consultas.</div></div></div>';
+  const html = `
+<div style="margin:0;padding:0;background-color:#eeedf4;color:#171717;font-family:Arial,Helvetica,sans-serif;">
+  <span style="display:none!important;visibility:hidden;opacity:0;height:0;width:0;overflow:hidden;color:transparent;">¡Tu inscripción a Soy Juventud JET está confirmada! 06 sesiones, 03 módulos y muchas ideas por descubrir.</span>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;background-color:#eeedf4;">
+    <tr><td align="center" style="padding:24px 12px 32px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%;max-width:600px;border-collapse:collapse;background-color:#f7f6f1;">
+        <tr><td style="height:9px;background-color:#ec0868;font-size:1px;line-height:9px;">&nbsp;</td></tr>
+        <tr><td style="padding:23px 28px;background-color:#3d348b;color:#ffffff;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+            <td style="font-size:12px;font-weight:900;letter-spacing:2px;line-height:1.4;">SOY JUVENTUD JET <span style="color:#ffbc0a;">/</span> INSCRIPCIONES</td>
+            <td align="right" style="font-size:32px;font-weight:900;line-height:1;color:#ffbc0a;">✳</td>
+          </tr></table>
+        </td></tr>
+        <tr><td style="padding:34px 28px 39px;background-color:#ffbc0a;color:#171717;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:22px;">CONFIRMACIÓN OFICIAL / 2027</div>
+          <div style="font-family:Arial Black,Arial,Helvetica,sans-serif;font-size:clamp(48px,10vw,74px);font-weight:900;line-height:.94;letter-spacing:-3px;">¡YA ESTÁS<br><span style="color:#ec0868;">DENTRO!</span></div>
+          <div style="margin-top:22px;display:inline-block;padding:9px 14px;background-color:#171717;color:#ffffff;font-size:12px;font-weight:900;letter-spacing:1px;transform:rotate(-2deg);">TU VOZ CUENTA ✳</div>
+        </td></tr>
+        <tr><td style="padding:34px 28px 27px;background-color:#f7f6f1;">
+          <div style="font-size:24px;font-weight:900;line-height:1.2;margin-bottom:15px;">¡Hola, ${safe}!</div>
+          <div style="font-size:16px;line-height:1.65;">Tu inscripción a <strong>SOY JUVENTUD JET</strong> ha sido recibida y confirmada. Nos emociona que formes parte de este espacio para aprender, preguntar y compartir ideas.</div>
+        </td></tr>
+        <tr><td style="padding:0 28px 32px;background-color:#f7f6f1;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;border:2px solid #171717;background-color:#ffffff;">
+            <tr>
+              <td width="33%" align="center" style="padding:20px 5px;border-right:2px solid #171717;"><div style="font-size:49px;font-weight:900;line-height:1;color:#3d348b;">06</div><div style="font-size:10px;font-weight:900;letter-spacing:1px;margin-top:7px;">SESIONES</div></td>
+              <td width="33%" align="center" style="padding:20px 5px;border-right:2px solid #171717;"><div style="font-size:49px;font-weight:900;line-height:1;color:#ec0868;">03</div><div style="font-size:10px;font-weight:900;letter-spacing:1px;margin-top:7px;">MÓDULOS</div></td>
+              <td width="34%" align="center" style="padding:20px 5px;"><div style="font-size:49px;font-weight:900;line-height:1;color:#006b3f;">60</div><div style="font-size:10px;font-weight:900;letter-spacing:1px;margin-top:7px;">MIN / SESIÓN</div></td>
+            </tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:0 28px 12px;background-color:#f7f6f1;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:9px;">TU MAPA DE APRENDIZAJE / 01—06</div>
+          <div style="font-family:Arial Black,Arial,sans-serif;font-size:31px;font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:12px;">¿QUÉ VAMOS A VER?</div>
+        </td></tr>
+        <tr><td style="padding:0 28px 10px;background-color:#f7f6f1;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background-color:#ffbc0a;border:2px solid #171717;">
+            <tr><td width="76" valign="top" style="padding:20px 10px 16px 18px;font-size:41px;font-weight:900;line-height:1;">01</td>
+              <td valign="top" style="padding:20px 18px 18px 2px;"><div style="font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:7px;">MÓDULO 01</div><div style="font-size:18px;font-weight:900;margin-bottom:9px;">SER JOVEN EN GUATEMALA</div><div style="font-size:13px;line-height:1.65;"><strong>01.</strong> Realidades, desafíos y oportunidades de las juventudes.<br><strong>02.</strong> Gobernanza, derechos y liderazgo juvenil.</div></td>
+            </tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:0 28px 10px;background-color:#f7f6f1;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background-color:#3f8efc;border:2px solid #171717;">
+            <tr><td width="76" valign="top" style="padding:20px 10px 16px 18px;font-size:41px;font-weight:900;line-height:1;">02</td>
+              <td valign="top" style="padding:20px 18px 18px 2px;"><div style="font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:7px;">MÓDULO 02</div><div style="font-size:18px;font-weight:900;margin-bottom:9px;">CIUDADANÍA Y PARTICIPACIÓN</div><div style="font-size:13px;line-height:1.65;"><strong>03.</strong> Democracia y ciudadanía en la vida cotidiana.<br><strong>04.</strong> Incidencia juvenil y decisiones públicas.</div></td>
+            </tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:0 28px 29px;background-color:#f7f6f1;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;background-color:#ec0868;color:#ffffff;border:2px solid #171717;">
+            <tr><td width="76" valign="top" style="padding:20px 10px 16px 18px;font-size:41px;font-weight:900;line-height:1;">03</td>
+              <td valign="top" style="padding:20px 18px 18px 2px;"><div style="font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:7px;">MÓDULO 03</div><div style="font-size:18px;font-weight:900;margin-bottom:9px;">JUVENTUDES Y ELECCIONES</div><div style="font-size:13px;line-height:1.65;"><strong>05.</strong> Instituciones y etapas del sistema electoral.<br><strong>06.</strong> Información confiable y pensamiento crítico.</div></td>
+            </tr>
+          </table>
+        </td></tr>
+        <tr><td style="padding:28px;background-color:#3d348b;color:#ffffff;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#ffbc0a;margin-bottom:10px;">LO QUE SIGUE ↗</div>
+          <div style="font-family:Arial Black,Arial,sans-serif;font-size:25px;font-weight:900;line-height:1.15;margin-bottom:13px;">ESTO APENAS<br>COMIENZA.</div>
+          <div style="font-size:14px;line-height:1.6;margin-bottom:23px;">Pronto te compartiremos las fechas, horarios y cómo participar en cada encuentro. Por ahora, descubre los temas con más detalle.</div>
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="#ffbc0a" style="background-color:#ffbc0a;"><a href="https://somosjet.me/SoyJuventudJET/#programa" style="display:inline-block;padding:16px 21px;color:#171717;font-size:12px;font-weight:900;letter-spacing:.5px;text-decoration:none;">CONOCE LAS 06 SESIONES &nbsp;↗</a></td></tr></table>
+        </td></tr>
+        <tr><td style="padding:27px 28px 22px;background-color:#171717;color:#ffffff;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#ffbc0a;margin-bottom:15px;">SIGAMOS EN CONTACTO ✳</div>
+          <div style="font-size:14px;line-height:2.5;"><a href="https://www.instagram.com/somosjet.gt/" style="color:#ffffff;font-weight:900;text-decoration:underline;">INSTAGRAM ↗</a>&nbsp;&nbsp;&nbsp;<a href="https://www.facebook.com/somosjet.gt/" style="color:#ffffff;font-weight:900;text-decoration:underline;">FACEBOOK ↗</a>&nbsp;&nbsp;&nbsp;<a href="https://somosjet.me/" style="color:#ffffff;font-weight:900;text-decoration:underline;">SOMOSJET.ME ↗</a></div>
+          <div style="border-top:1px solid #777777;margin-top:19px;padding-top:17px;font-size:12px;line-height:1.6;color:#e9e7f3;">¿Tienes preguntas? Responde a este correo.<br><strong>Equipo JET</strong> · Juventudes en Expansión Territorial</div>
+        </td></tr>
+        <tr><td style="padding:15px 28px;background-color:#dcd8fb;color:#171717;font-size:11px;line-height:1.5;">SOY JUVENTUD JET / PROCESO DE FORMACIÓN · GUATEMALA</td></tr>
+      </table>
+    </td></tr>
+  </table>
+</div>`;
   try {
     MailApp.sendEmail({to:email,subject:subject,body:plain,htmlBody:html,name:SOY_JET.senderName,replyTo:SOY_JET.replyTo});
     sheet.getRange(row,15,1,2).setValues([['Enviado',new Date()]]);
