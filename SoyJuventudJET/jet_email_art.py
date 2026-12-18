@@ -124,7 +124,7 @@ def hero():
     sticker(im,["¡YA ESTÁS","DENTRO!"],(420,366),100,-5,C["ink"],C["white"],28,730)
     d=ImageDraw.Draw(im)
     d.arc((800,564,1100,727),0,174,fill=C["pink"],width=11)
-    write(d,(770,653),"TU VOZ CUENTA ✳",43,C["pink"],shadow=(3,3,C["ink"]))
+    d.line([(814,686),(912,700),(1020,688),(1100,706)],fill=C["pink"],width=9,joint="curve")
     return im
 
 def ticker():
