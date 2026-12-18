@@ -55,3 +55,17 @@ Esquema de la hoja: A fecha, B UUID, C nombre, D teléfono, E correo, F departam
 - El correo no inventa fechas ni enlaces de reunión.
 - Si el envío de correo falla, la fila queda registrada con estado Error en la columna O.
 - Probar accesibilidad por teclado, lector de pantalla y zoom 200% antes de abrir inscripciones.
+
+## Actualización visual del 17 de diciembre de 2026
+- **Programa detallado:** seis fichas editoriales, una por encuentro, con contenidos, preguntas guía y tres temas concretos. No se anuncian fechas aún no confirmadas.
+- **Redes oficiales:** enlaces a [Instagram @somosjet.gt](https://www.instagram.com/somosjet.gt/), [Facebook @somosjet.gt](https://www.facebook.com/somosjet.gt/) y [somosjet.me](https://somosjet.me/) en el pie del micrositio.
+- **Nuevo correo de confirmación:** rediseño en [google-apps-script.js](./google-apps-script.js) con una portada editorial amarilla y violeta, cifras 06 / 03 / 60, resúmenes de las seis sesiones y enlaces a redes y web. Usa HTML con tablas y estilos inline para mayor compatibilidad con Gmail móvil.
+- **Vista previa del correo:** [vista-previa-correo.html](./vista-previa-correo.html) usa un nombre ficticio y no envía correos.
+
+### Para activar el nuevo correo en el Apps Script ya existente
+1. Abrir el proyecto de Apps Script conectado a la hoja de inscripciones.
+2. Sustituir el contenido de `Código.gs` por el archivo completo `google-apps-script.js` de este repositorio (conservar la hoja actual y su ID; **no** crear otra hoja).
+3. Guardar y elegir **Implementar → Administrar implementaciones → Editar** la implementación web actual → **Versión nueva** → **Implementar**. Mantener la misma URL `/exec` y los permisos existentes que ya permiten el registro público.
+4. Probar con un correo de prueba autorizado, verificar la fila y el mensaje recibido en Gmail móvil. Una edición en GitHub **no** modifica automáticamente el código desplegado de Apps Script.
+5. Las animaciones CSS no son fiables en Gmail. La versión de correo prioriza una composición editorial estática y ligera; el micrositio conserva las animaciones web.
+
